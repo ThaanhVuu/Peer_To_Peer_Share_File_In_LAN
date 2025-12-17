@@ -74,9 +74,8 @@ public class MessageRepository implements IMessageRepository {
     @Override
     public Message save(@NonNull Message message) {
         String sql = "insert into messages(id, sender, receiver, type, content, timestamp) values (?, ?, ?, ?, ?, ?)";
-        UUID id = UUID.randomUUID();
         try (PreparedStatement ps = dataSource.getConnection().prepareStatement(sql)) {
-            ps.setString(1, id.toString());
+            ps.setString(1, message.getId().toString());
             ps.setString(2, message.getSender());
             ps.setString(3, message.getReceiver());
             ps.setString(4, message.getType().name());

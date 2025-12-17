@@ -9,7 +9,8 @@ import java.util.UUID;
 
 @AllArgsConstructor @NoArgsConstructor @Builder @Data
 public class User {
-    private UUID id;
+    @Builder.Default
+    private UUID id = UUID.randomUUID();
     private String username;
     private String password;
 }

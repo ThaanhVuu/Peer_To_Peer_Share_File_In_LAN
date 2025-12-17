@@ -14,7 +14,8 @@ import java.util.UUID;
 @Builder
 @Data
 public class Message implements Serializable {
-    private UUID id;
+    @Builder.Default
+    private UUID id = UUID.randomUUID();
     private String sender;
     private String receiver;
     private Type type;

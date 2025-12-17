@@ -57,14 +57,12 @@ public class UserRepository implements IUserRepository{
     @Override
     public User save(@NonNull User user){
         String sql = "insert into users(id, username, password) values (?, ?, ?)";
-        UUID id = UUID.randomUUID();
         try(PreparedStatement ps = this.dataSource.getConnection().prepareStatement(sql)){
-            ps.setString(1, id.toString());
+            ps.setString(1, user.getId().toString());
             ps.setString(2, user.getUsername());
             ps.setString(3, user.getPassword());
 
             ps.executeUpdate();
-            user.setId(id);
             return user;
         } catch (SQLException e) {
             throw new RuntimeException(e);
