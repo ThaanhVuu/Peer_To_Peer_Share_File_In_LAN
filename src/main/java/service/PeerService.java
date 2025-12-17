@@ -8,7 +8,6 @@ import entities.User;
 import lombok.Builder;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
-import repository.IMessageRepository;
 import repository.IUserRepository;
 
 import java.io.*;
@@ -29,7 +28,7 @@ import java.util.function.Consumer;
 public class PeerService implements IPeerService { // Implement Interface
     private final Peer peer;
     private final IUserRepository userRepo;
-    private final IMessageRepository messageRepo;
+    private final MessageListener messageListener;
 
     private ServerSocket serverSocket;
     private DatagramSocket datagramSocket;
@@ -48,11 +47,11 @@ public class PeerService implements IPeerService { // Implement Interface
     public PeerService(
             Peer peer,
             IUserRepository userRepo,
-            IMessageRepository messageRepository
+            MessageListener messageListener
     ) {
         this.peer = peer;
         this.userRepo = userRepo;
-        this.messageRepo = messageRepository;
+        this.messageListener = messageListener;
     }
 
     @Override
@@ -204,6 +203,13 @@ public class PeerService implements IPeerService { // Implement Interface
                     totalSent+=read;
                     lastPercent = calculateAndPrintProgress(totalSent, file.length(), lastPercent);
                 }
+
+                ObjectOutputStream oos = new ObjectOutputStream(os);
+                oos.writeObject(message);
+                oos.flush();
+                oos.close();
+
+                messageListener.onFileSent(message);
             } catch (IOException e) {
                 PeerService.log.error("Error sending file to {}: {}", target.getHost(), e.getMessage());
                 throw new RuntimeException(e);
@@ -229,10 +235,12 @@ public class PeerService implements IPeerService { // Implement Interface
                 os.write(1);
                 os.flush();
 
-                try (ObjectOutputStream oos = new ObjectOutputStream(os)) {
+                ObjectOutputStream oos = new ObjectOutputStream(os);
                     oos.writeObject(message);
                     oos.flush();
-                }
+                    oos.close();
+
+                messageListener.onMessageSent(message);
             } catch (IOException e) {
                 PeerService.log.error("Error sending message to {}: {}", target.getHost(), e.getMessage());
                 throw new RuntimeException(e);
@@ -293,29 +301,28 @@ public class PeerService implements IPeerService { // Implement Interface
             }
             PeerService.log.info("File received successfully: {} from {}", fileName, sender);
 
-        } catch (IOException e) {
+            ObjectInputStream ois = new ObjectInputStream(is);
+            Message message = (Message) ois.readObject();
+            ois.close();
+
+            messageListener.onFileReceived(message);
+        } catch (IOException | ClassNotFoundException e) {
             PeerService.log.error("Error receiving file: {}", e.getMessage());
         }
     }
 
-    private Message handleIncomingMessage(Socket socket) {
+    private void handleIncomingMessage(Socket socket) {
         try (Socket s = socket;
-             // ObjectInputStream must be created AFTER the sender has written the header
+             // ObjectInputStream phai duoc khoi tao sau khi gui header
              ObjectInputStream ois = new ObjectInputStream(s.getInputStream())) {
 
             Message message = (Message) ois.readObject();
             PeerService.log.info("Received message from {}: {}", message.getSender(), message.getContent());
-            return message;
-
+            this.messageListener.onMessageReceived(message);
         } catch (IOException | ClassNotFoundException e) {
             PeerService.log.error("Error receiving message: {}", e.getMessage());
             throw new RuntimeException(e);
         }
-    }
-
-    @Override
-    public List<Message> loadMessageOfUserWithUsername(String username) {
-        return this.messageRepo.findConversation(username, this.peer.getUser().getUsername());
     }
 
     @Override

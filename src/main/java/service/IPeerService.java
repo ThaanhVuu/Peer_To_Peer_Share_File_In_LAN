@@ -65,14 +65,14 @@ public interface IPeerService {
      */
     List<Message> send(Peer target, List<File> files);
 
-    /**
-     * Tải lịch sử trò chuyện giữa người dùng hiện tại và một người dùng khác.
-     *
-     * @param username Tên đăng nhập (hoặc định danh) của người dùng kia.
-     * @return Danh sách {@link List} các {@link Message} đã trao đổi, được sắp xếp theo thời gian tăng dần
-     * (cũ nhất ở đầu, mới nhất ở cuối).
-     */
-    List<Message> loadMessageOfUserWithUsername(String username);
+//    /**
+//     * Tải lịch sử trò chuyện giữa người dùng hiện tại và một người dùng khác.
+//     *
+//     * @param username Tên đăng nhập (hoặc định danh) của người dùng kia.
+//     * @return Danh sách {@link List} các {@link Message} đã trao đổi, được sắp xếp theo thời gian tăng dần
+//     * (cũ nhất ở đầu, mới nhất ở cuối).
+//     */
+//    List<Message> loadMessageOfUserWithUsername(String username);
 
     /**
      * Dừng toàn bộ dịch vụ P2P.
