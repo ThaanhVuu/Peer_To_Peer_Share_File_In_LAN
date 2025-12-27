@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ltm.controller.MainController">
+
+    <!-- LEFT: cố định -->
+    <left>
+        <VBox fx:id="leftPane"
+              prefWidth="260"
+              styleClass="sidebar"/>
+    </left>
+
+    <!-- CENTER: thay đổi pane -->
+    <center>
+        <StackPane fx:id="centerPane"/>
+    </center>
+
+</BorderPane>

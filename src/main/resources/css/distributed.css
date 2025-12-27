@@ -1,0 +1,160 @@
+/* ================= ROOT ================= */
+
+.distributed-root {
+    -fx-background-color: #f6f8fb;
+    -fx-padding: 20;
+    -fx-font-family: "Segoe UI", "Inter", "Roboto", sans-serif;
+}
+
+/* ================= SEARCH + COMBO ================= */
+
+.distributed-root .text-field
+{
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #dfe3eb;
+    -fx-padding: 8 14;
+    -fx-font-size: 13px;
+}
+.distributed-root .combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #dfe3eb;
+    -fx-padding: 0 14;
+    -fx-font-size: 13px;
+}
+
+.distributed-root .text-field:focused,
+.distributed-root .combo-box:focused {
+    -fx-border-color: #3b82f6;
+}
+
+/* arrow của combobox */
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #64748b;
+}
+
+/* popup list */
+.combo-box-popup .list-view {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #dfe3eb;
+    -fx-padding: 6;
+}
+
+/* ================= LIST VIEW CONTAINER ================= */
+
+/* bỏ cảm giác “khung cứng” */
+.distributed-file-list {
+    -fx-background-color: transparent;
+    -fx-padding: 6 0;
+}
+
+/* mỗi cell gần nhau hơn */
+.distributed-file-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4 10;
+}
+
+/* ================= FILE CARD ================= */
+
+.distributed-file-row {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: #e5e9f2;
+    -fx-border-width: 1;
+    -fx-padding: 12 16;
+}
+
+/* hover */
+.distributed-file-row:hover {
+    -fx-background-color: #f1f4fa;
+}
+.distributed-file-row {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);
+}
+
+
+/* ================= SELECTED ================= */
+
+.distributed-file-list .list-cell:selected {
+    -fx-background-color: transparent;
+}
+
+.distributed-file-list .list-cell:selected .distributed-file-row {
+    -fx-background-color: #e8edff;
+    -fx-border-color: #4f7cff;
+    -fx-border-width: 1.5;
+}
+
+/* ================= TEXT ================= */
+
+.file-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-fill: #1e293b;
+}
+
+.file-meta {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+}
+
+/* ================= ACTION BAR ================= */
+
+.distributed-action-bar {
+    -fx-padding: 12 0 0 0;
+    -fx-spacing: 12;
+}
+
+/* ================= BUTTONS ================= */
+
+.download-btn {
+    -fx-background-color: #4f7cff;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 8 20;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.download-btn:hover {
+    -fx-background-color: #3b6df0;
+}
+
+.delete-btn {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #ef4444;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #fecaca;
+    -fx-padding: 8 20;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.delete-btn:hover {
+    -fx-background-color: #fee2e2;
+}
+
+/* ================= SCROLL BAR ================= */
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #c7d2fe;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #a5b4fc;
+}

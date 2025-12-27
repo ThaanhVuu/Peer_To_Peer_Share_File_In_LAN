@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ltm.controller.PeerSelectDialogController"
+      spacing="12"
+      styleClass="dialog-root">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Select receivers"
+               styleClass="dialog-title"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Select all"
+                onAction="#onSelectAll"/>
+
+        <Button text="Clear all"
+                onAction="#onClearAll"/>
+    </HBox>
+
+    <!-- List -->
+    <ListView fx:id="peerListView"
+              prefHeight="240"/>
+
+</VBox>
+
+

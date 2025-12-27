@@ -1,0 +1,134 @@
+/* ================= ROOT ================= */
+
+.search-root {
+    -fx-background-color: #f7f9fc;
+    -fx-padding: 20;
+    -fx-font-family: "Segoe UI", "Inter", "Roboto", sans-serif;
+}
+
+/* ================= HEADER ================= */
+
+.text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #dfe3eb;
+    -fx-padding: 8 14;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused {
+    -fx-border-color: #4f7cff;
+    -fx-background-color: #ffffff;
+}
+
+/* ================= FILTER BUTTONS ================= */
+
+.toggle-button {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #dfe3eb;
+    -fx-text-fill: #555;
+    -fx-font-size: 12px;
+    -fx-padding: 6 14;
+}
+
+.toggle-button:hover {
+    -fx-background-color: #f0f3fa;
+}
+
+.toggle-button:selected {
+    -fx-background-color: #4f7cff;
+    -fx-text-fill: white;
+    -fx-border-color: #4f7cff;
+}
+
+/* ================= LIST VIEW ================= */
+
+.file-list {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0;
+}
+
+.file-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ================= FILE ROW ================= */
+
+.file-row {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e3e7ef;
+    -fx-padding: 12 16;
+    -fx-spacing: 14;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.file-row:hover {
+    -fx-background-color: #f2f5fb;
+}
+
+/* ================= FILE NAME ================= */
+
+.file-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2937;
+}
+
+/* ================= TAG (SENT / RECEIVED) ================= */
+
+.sent-tag {
+    -fx-background-color: rgba(46, 125, 50, 0.12);
+    -fx-text-fill: #2e7d32;
+    -fx-padding: 3 8;
+    -fx-background-radius: 6;
+    -fx-font-size: 11px;
+}
+
+.received-tag {
+    -fx-background-color: rgba(21, 101, 192, 0.12);
+    -fx-text-fill: #1565c0;
+    -fx-padding: 3 8;
+    -fx-background-radius: 6;
+    -fx-font-size: 11px;
+}
+
+/* ================= PARTNER ================= */
+
+.label {
+    -fx-text-fill: #444;
+    -fx-font-size: 12px;
+}
+
+/* ================= TIME ================= */
+
+.time-label {
+    -fx-text-fill: #8a9099;
+    -fx-font-size: 11px;
+}
+
+/* ================= SCROLL BAR ================= */
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #d0d7e2;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #b8c1d4;
+}
+.table-header {
+    -fx-background-color: #eef2f8;
+    -fx-border-color: #d8dee9;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 0;
+}

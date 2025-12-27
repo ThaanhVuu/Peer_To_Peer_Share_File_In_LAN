@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ltm.controller.LeftController"
+      spacing="14"
+      styleClass="left-root"
+      stylesheets="@../css/left.css">
+
+
+    <!-- ================= USER INFO ================= -->
+    <HBox spacing="10"
+          alignment="CENTER_LEFT"
+          styleClass="user-box"
+          onMouseClicked="#onUserClicked">
+
+
+        <StackPane styleClass="avatar-wrapper">
+            <ImageView fx:id="avatarView"
+                       fitWidth="34"
+                       fitHeight="34"
+                       preserveRatio="true">
+                <Image url="@../avatar/9.png"/>
+            </ImageView>
+        </StackPane>
+
+
+        <Label fx:id="usernameLabel"
+               text="Username"
+               styleClass="username-label"/>
+    </HBox>
+
+
+    <!-- ================= SEARCH ================= -->
+    <TextField fx:id="searchField"
+               promptText="Search"
+               styleClass="search-box"/>
+
+
+    <!-- ================= HOME ================= -->
+    <HBox spacing="8"
+          alignment="CENTER_LEFT"
+          styleClass="home-item"
+          onMouseClicked="#onHomeClicked">
+
+
+        <ImageView fitWidth="28"
+                   fitHeight="28"
+                   preserveRatio="true">
+            <Image url="@../avatar/12.png"/>
+        </ImageView>
+
+
+        <Label text="Home Pane"
+               styleClass="home-text"/>
+    </HBox>
+
+
+    <!-- ================= FILE MANAGEMENT (NEW) ================= -->
+    <HBox spacing="8"
+          alignment="CENTER_LEFT"
+          styleClass="home-item"
+          onMouseClicked="#onFileManagementClicked">
+
+
+        <ImageView fitWidth="28"
+                   fitHeight="28"
+                   preserveRatio="true">
+            <Image url="@../avatar/13.png"/>
+        </ImageView>
+
+
+        <Label text="File management"
+               styleClass="home-text"/>
+    </HBox>
+
+    <HBox spacing="8"
+          alignment="CENTER_LEFT"
+          styleClass="home-item"
+          onMouseClicked="#onDistributedFileClicked">
+
+        <ImageView fitWidth="28"
+                   fitHeight="28"
+                   preserveRatio="true">
+            <Image url="@../avatar/16.png"/>
+        </ImageView>
+
+        <Label text="Love Ly"
+               styleClass="home-text"/>
+    </HBox>
+
+
+    <Separator/>
+
+
+    <!-- ================= PEER LIST ================= -->
+    <ListView fx:id="peerList"
+              VBox.vgrow="ALWAYS"
+              styleClass="peer-list"
+              onMouseClicked="#onPeerClicked"/>
+
+
+</VBox>
+

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ltm.controller.ProfilePaneController"
+            stylesheets="@../css/profile.css"
+            styleClass="profile-root">
+
+    <!-- HEADER -->
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="profile-header">
+            <Label text="Edit Profile" styleClass="profile-title"/>
+        </HBox>
+    </top>
+
+    <!-- CONTENT -->
+    <center>
+        <VBox spacing="20" alignment="TOP_CENTER" styleClass="profile-content">
+
+            <!-- CURRENT AVATAR -->
+            <StackPane styleClass="profile-avatar-wrapper">
+                <ImageView fx:id="currentAvatar"
+                           fitWidth="96"
+                           fitHeight="96"
+                           preserveRatio="true"/>
+            </StackPane>
+
+            <!-- AVATAR SELECTION -->
+            <GridPane fx:id="avatarGrid"
+                      hgap="12"
+                      vgap="12"
+                      alignment="CENTER"/>
+
+            <!-- NOTE -->
+            <Label text="Select an avatar from the list above"
+                   styleClass="profile-note"/>
+
+        </VBox>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="profile-footer">
+            <Button text="Log Out"
+                    onAction="#onLogoutClicked"
+                    styleClass="logout-button"/>
+
+            <Button text="Close"
+                    onAction="#onCloseClicked"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

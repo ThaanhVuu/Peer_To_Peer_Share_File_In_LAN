@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ltm.controller.DistributedController"
+      spacing="12"
+      styleClass="distributed-root"
+      stylesheets="@../css/distributed.css">
+
+    <!-- SEARCH + FILTER -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField"
+                   promptText="Search distributed file..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <ComboBox fx:id="filterCombo"
+                  prefWidth="160"/>
+    </HBox>
+
+    <!-- FILE LIST -->
+    <ListView fx:id="fileListView"
+              VBox.vgrow="ALWAYS"
+              styleClass="distributed-file-list"/>
+
+    <!-- ACTIONS -->
+    <HBox spacing="12"
+          alignment="CENTER_RIGHT"
+          styleClass="distributed-action-bar">
+
+        <Button fx:id="downloadBtn"
+                text="Download"
+                onAction="#onDownloadClicked"
+                styleClass="download-btn"/>
+
+        <Button fx:id="deleteBtn"
+                text="Delete"
+                onAction="#onDeleteClicked"
+                styleClass="delete-btn"/>
+    </HBox>
+
+</VBox>

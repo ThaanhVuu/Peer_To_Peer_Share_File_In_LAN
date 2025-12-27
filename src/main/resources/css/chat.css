@@ -1,0 +1,195 @@
+/* ==================================================
+  CHAT PANE – CLEAN & SAFE VERSION
+  ================================================== */
+
+
+/* ================= ROOT ================= */
+.chat-scroll,
+.chat-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+
+.message-container {
+    -fx-spacing: 10;
+}
+
+
+/* ================= HEADER ================= */
+.chat-header {
+    -fx-padding: 12 16;
+    -fx-spacing: 12;
+    -fx-background-color: white;
+    -fx-border-color: #e5e5e5;
+    -fx-border-width: 0 0 1 0;
+}
+
+
+.chat-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+
+.chat-status {
+    -fx-font-size: 12px;
+    -fx-text-fill: #4caf50;
+}
+
+
+/* ================= AVATAR ================= */
+.chat-avatar-wrapper {
+    -fx-background-radius: 50%;
+}
+
+
+.chat-avatar {
+    -fx-background-radius: 50%;
+}
+
+
+/* ================= MESSAGE ROW ================= */
+.message-row {
+    -fx-padding: 4 8;
+}
+
+
+.message-row.self {
+    -fx-alignment: CENTER_RIGHT;
+}
+
+
+.message-row.other {
+    -fx-alignment: CENTER_LEFT;
+}
+
+
+/* ================= TEXT BUBBLE ================= */
+/* ⚠️ Text bubble dùng inline-style trong Controller
+  => KHÔNG style background ở đây để tránh xung đột */
+.message-bubble {
+    -fx-font-size: 14px;
+    -fx-max-width: 380;
+}
+
+
+/* ================= MEDIA BUBBLE (IMAGE / VIDEO) ================= */
+/* 👉 LUÔN có nền – không dùng transparent */
+
+
+.image-bubble,
+.video-bubble {
+    -fx-padding: 6;
+    -fx-background-radius: 16;
+}
+
+
+.image-self,
+.video-self {
+    -fx-background-color: rgba(100, 150, 255, 0.15);
+}
+
+
+.image-other,
+.video-other {
+    -fx-background-color: rgba(0, 0, 0, 0.06);
+}
+
+
+/* ================= FILE BUBBLE ================= */
+.file-bubble-box {
+    -fx-padding: 10;
+    -fx-background-radius: 16;
+}
+
+
+.file-self {
+    -fx-background-color: rgba(100, 150, 255, 0.15);
+}
+
+
+.file-other {
+    -fx-background-color: rgba(0, 0, 0, 0.06);
+}
+
+
+.file-name {
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+
+
+.file-open {
+    -fx-text-fill: #1877f2;
+    -fx-cursor: hand;
+}
+
+
+/* ================= INPUT BAR ================= */
+.input-bar {
+    -fx-padding: 10 12;
+    -fx-spacing: 8;
+    -fx-background-color: white;
+    -fx-border-color: #e5e5e5;
+    -fx-border-width: 1 0 0 0;
+}
+
+
+.text-field {
+    -fx-background-color: #f0f2f5;
+    -fx-background-radius: 20;
+    -fx-padding: 8 14;
+}
+
+
+/* ================= BUTTONS ================= */
+.icon-btn {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-background-radius: 50%;
+}
+
+
+.icon-btn:hover {
+    -fx-background-color: #f0f2f5;
+}
+
+
+.send-btn {
+    -fx-background-color: #1877f2;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-padding: 8 18;
+}
+
+
+.send-btn:hover {
+    -fx-background-color: #166fe5;
+}
+
+
+/* ================= MEDIA PREVIEW (BEFORE SEND) ================= */
+.media-preview-box {
+    -fx-spacing: 6;
+}
+
+
+/* ================= INFO PANE ================= */
+.info-pane {
+    -fx-background-color: white;
+    -fx-padding: 16;
+    -fx-border-color: #e5e5e5;
+    -fx-border-width: 0 0 0 1;
+}
+
+
+/* ================= SCROLL BAR ================= */
+.scroll-bar {
+    -fx-opacity: 0;
+}
+
+
+.scroll-pane:hover .scroll-bar {
+    -fx-opacity: 1;
+}
+

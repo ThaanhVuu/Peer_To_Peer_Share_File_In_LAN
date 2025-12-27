@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.media.MediaView?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ltm.controller.qc1"
+           fx:id="root"
+           prefWidth="1200" prefHeight="750"
+           style="-fx-background-color: black;">
+
+    <MediaView fx:id="introView" preserveRatio="false"/>
+
+    <Pane mouseTransparent="true"
+          style="-fx-background-color: rgba(0,0,0,0.15);"/>
+
+    <Label text="Loading..."
+           StackPane.alignment="BOTTOM_LEFT"
+           style="-fx-text-fill: rgba(255,255,255,0.85);
+                  -fx-font-size: 14px;
+                  -fx-padding: 0 0 28 28;"/>
+</StackPane>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ltm.controller.SearchPaneController"
+      spacing="12"
+      styleClass="search-root"
+      stylesheets="@../css/search.css">
+
+
+    <!-- TOP BAR -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField"
+                   promptText="Search file name..."
+                   HBox.hgrow="ALWAYS"/>
+
+
+        <ComboBox fx:id="filterCombo"
+                  prefWidth="160"/>
+    </HBox>
+
+
+    <!-- FILE LIST -->
+    <ListView fx:id="fileListView"
+              VBox.vgrow="ALWAYS"
+              styleClass="file-list"/>
+
+
+</VBox>
+

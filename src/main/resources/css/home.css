@@ -1,0 +1,157 @@
+/* ==================================================
+  HOME PANE – MESSAGE P2P
+  ================================================== */
+
+
+/* ================= ROOT ================= */
+.home-root {
+    -fx-background-color: #f5f7fa;
+    -fx-padding: 20;
+}
+
+
+/* ================= HEADER ================= */
+.home-title {
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1976d2;
+}
+
+
+/* ================= CARD ================= */
+.home-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 16, 0, 0, 4);
+}
+
+
+/* ================= SECTION TITLES ================= */
+.section-title {
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1976d2;
+}
+
+
+.field-label {
+    -fx-font-size: 12;
+    -fx-text-fill: #607d8b;
+}
+
+
+/* ================= ACTIVE PEERS ================= */
+.home-scroll {
+    -fx-background-color: transparent;
+}
+
+
+.home-scroll > .viewport {
+    -fx-background-color: #f5f7fa; /* giống nền ngoài */
+}
+
+
+.active-peer-box {
+    -fx-padding: 6 4;
+}
+
+
+/* ================= LIST VIEW ================= */
+.list-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #e0e0e0;
+}
+
+
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 6 10;
+}
+
+
+.list-view .list-cell:hover {
+    -fx-background-color: #e3f2fd;
+}
+
+
+.list-view .list-cell:selected {
+    -fx-background-color: #bbdefb;
+}
+
+
+/* ================= BUTTONS ================= */
+.primary-btn {
+    -fx-background-color: #1976d2;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14;
+}
+
+
+.primary-btn:hover {
+    -fx-background-color: #1565c0;
+}
+
+
+.secondary-btn {
+    -fx-background-color: #e3f2fd;
+    -fx-text-fill: #1976d2;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12;
+}
+
+
+.secondary-btn:hover {
+    -fx-background-color: #bbdefb;
+}
+
+
+/* ================= TEXT FIELD ================= */
+.text-field {
+    -fx-background-radius: 10;
+    -fx-padding: 8 10;
+}
+
+
+/* ================= HIDE SCROLL BAR ================= */
+.scroll-bar {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+.small-btn {
+    -fx-padding: 4 10;
+    -fx-font-size: 12;
+    -fx-background-radius: 8;
+}
+
+
+/* ================= HINT TEXT ================= */
+.hint-text {
+    -fx-font-size: 12;
+    -fx-text-fill: #90a4ae;
+}
+
+
+/* ================= PEER CONTAINER ================= */
+.peer-chip-container {
+    -fx-background-color: transparent;
+}
+
+
+/* ================= DANGER BUTTON ================= */
+.danger-btn {
+    -fx-background-color: #ffebee;
+    -fx-text-fill: #c62828;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12;
+}
+
+
+.danger-btn:hover {
+    -fx-background-color: #ffcdd2;
+}
+

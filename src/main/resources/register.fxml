@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--suppress JavaFxUnresolvedStyleClassReference -->
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXPasswordField?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.MediaView?>
+
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ltm.controller.SignUpController"
+           styleClass="bg-light"
+           stylesheets="@css/TextFields.css">
+
+    <!-- Background gradient full -->
+    <Pane style="-fx-background-color: linear-gradient(to right, #0a5a9b, #1a86c9, #46c0ff);" />
+
+    <HBox alignment="CENTER" spacing="80">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+
+        <!-- LEFT: Video card -->
+        <StackPane fx:id="bgContainer"
+                   prefWidth="560" prefHeight="650"
+                   style="
+                     -fx-background-radius: 36;
+                     -fx-background-color: rgba(255,255,255,0.10);
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 35, 0.25, 0, 12);
+                   ">
+
+            <MediaView fx:id="bgVideo"
+                       mouseTransparent="true"
+                       preserveRatio="false" />
+
+            <!-- soft overlay -->
+            <Pane mouseTransparent="true"
+                  style="-fx-background-color: rgba(0,0,0,0.12); -fx-background-radius: 36;" />
+        </StackPane>
+
+        <!-- RIGHT: Glass form card -->
+        <StackPane prefWidth="500" maxWidth="500"
+                   style="
+                     -fx-background-radius: 30;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 34, 0.25, 0, 14);
+                   ">
+
+            <Pane style="-fx-background-radius: 30; -fx-background-color: rgba(255,255,255,0.14);" />
+            <Pane style="-fx-background-radius: 30; -fx-border-radius: 30; -fx-border-width: 1.2; -fx-border-color: rgba(255,255,255,0.30); -fx-background-color: transparent;" />
+            <Pane style="-fx-background-radius: 30; -fx-background-color: linear-gradient(to bottom, rgba(255,255,255,0.22), rgba(255,255,255,0.10), rgba(255,255,255,0.00));" opacity="0.95"/>
+
+            <VBox spacing="18" alignment="CENTER">
+                <padding>
+                    <Insets top="44" right="44" bottom="36" left="44"/>
+                </padding>
+
+                <VBox alignment="CENTER" spacing="6">
+                    <Label text="REGISTER"
+                           style="
+                             -fx-font-size: 32px;
+                             -fx-font-weight: 900;
+                             -fx-text-fill: rgba(255,255,255,0.98);
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 10, 0.2, 0, 2);
+                           "/>
+                    <Label text="Welcome back!"
+                           style="-fx-font-size: 13.5px; -fx-text-fill: rgba(255,255,255,0.84);" />
+                </VBox>
+
+                <VBox spacing="14" alignment="CENTER">
+
+                    <MFXTextField fx:id="usernameField"
+                                  styleClass="validatedField"
+                                  floatMode="BORDER"
+                                  floatingText="Username"
+                                  prefWidth="400" prefHeight="58"
+                                  style="
+                    -fx-background-color: rgba(255,255,255,0.96);
+                    -fx-background-radius: 18;
+                    -fx-border-radius: 18;
+                    -fx-border-width: 1.2;
+                    -fx-border-color: rgba(255,255,255,0.65);
+
+                    -fx-text-fill: rgba(0,0,0,0.90);
+                    -fx-prompt-text-fill: rgba(0,0,0,0.42);
+
+                    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 18, 0.22, 0, 8);
+                  "/>
+
+                    <MFXPasswordField fx:id="passwordField"
+                                      styleClass="validatedField"
+                                      floatMode="BORDER"
+                                      floatingText="Password"
+                                      prefWidth="400" prefHeight="58"
+                                      style="
+                        -fx-background-color: rgba(255,255,255,0.96);
+                        -fx-background-radius: 18;
+                        -fx-border-radius: 18;
+                        -fx-border-width: 1.2;
+                        -fx-border-color: rgba(255,255,255,0.65);
+
+                        -fx-text-fill: rgba(0,0,0,0.90);
+                        -fx-prompt-text-fill: rgba(0,0,0,0.42);
+
+                        -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 18, 0.22, 0, 8);
+                      "/>
+
+                    <MFXPasswordField fx:id="passwordField2"
+                                      styleClass="validatedField"
+                                      floatMode="BORDER"
+                                      floatingText="Confirm Password"
+                                      prefWidth="400" prefHeight="58"
+                                      style="
+                        -fx-background-color: rgba(255,255,255,0.96);
+                        -fx-background-radius: 18;
+                        -fx-border-radius: 18;
+                        -fx-border-width: 1.2;
+                        -fx-border-color: rgba(255,255,255,0.65);
+
+                        -fx-text-fill: rgba(0,0,0,0.90);
+                        -fx-prompt-text-fill: rgba(0,0,0,0.42);
+
+                        -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 18, 0.22, 0, 8);
+                      "/>
+
+                </VBox>
+
+                <MFXButton text="SIGN UP"
+                           onAction="#handleSignUpBtn"
+                           prefWidth="400" prefHeight="58"
+                           style="
+             -fx-background-radius: 18;
+             -fx-text-fill: white;
+             -fx-font-size: 15px;
+             -fx-font-weight: 900;
+             -fx-cursor: hand;
+
+             -fx-background-color: linear-gradient(to right, #36a3ff, #1f6bff, #1b5dff);
+             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 22, 0.28, 0, 12);
+           "/>
+
+
+                <HBox alignment="CENTER" spacing="8">
+                    <Label text="You already have an account?"
+                           style="-fx-font-size: 12.8px; -fx-text-fill: rgba(255,255,255,0.84);" />
+                    <Label text="Sign in now"
+                           onMouseClicked="#handleSignInClicked"
+                           style="
+                             -fx-font-size: 12.8px;
+                             -fx-text-fill: rgba(255,255,255,0.98);
+                             -fx-font-weight: 900;
+                             -fx-underline: true;
+                             -fx-cursor: hand;
+                           " />
+                </HBox>
+
+            </VBox>
+        </StackPane>
+
+    </HBox>
+</StackPane><!--</StackPane>-->
