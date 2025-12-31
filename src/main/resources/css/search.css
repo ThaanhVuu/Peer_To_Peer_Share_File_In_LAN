@@ -1,134 +1,116 @@
+/* ==================================================
+   SEARCH PANE – FINAL CLEAN VERSION
+   (NO CONTROLLER CHANGES)
+   ================================================== */
+
 /* ================= ROOT ================= */
 
 .search-root {
-    -fx-background-color: #f7f9fc;
     -fx-padding: 20;
-    -fx-font-family: "Segoe UI", "Inter", "Roboto", sans-serif;
+    -fx-background-color: transparent;
 }
 
-/* ================= HEADER ================= */
+/* ================= SEARCH BAR ================= */
 
-.text-field {
-    -fx-background-color: white;
+.search-bar {
+    -fx-padding: 12;
+}
+
+/* ================= TEXT FIELD ================= */
+/* text-field đã ăn style từ base.css */
+/* chỉ chỉnh chiều cao cho cân */
+
+.search-bar .text-field {
+    -fx-pref-height: 36;
+}
+
+/* ================= COMBO BOX (ALL FILES) ================= */
+
+.combo-box {
+    -fx-pref-height: 36;
     -fx-background-radius: 10;
-    -fx-border-radius: 10;
-    -fx-border-color: #dfe3eb;
-    -fx-padding: 8 14;
+}
+
+/* text trong combo */
+.combo-box .list-cell {
+    -fx-padding: 6 12;
     -fx-font-size: 13px;
 }
 
-.text-field:focused {
-    -fx-border-color: #4f7cff;
-    -fx-background-color: #ffffff;
-}
-
-/* ================= FILTER BUTTONS ================= */
-
-.toggle-button {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 8;
-    -fx-border-radius: 8;
-    -fx-border-color: #dfe3eb;
-    -fx-text-fill: #555;
-    -fx-font-size: 12px;
-    -fx-padding: 6 14;
-}
-
-.toggle-button:hover {
-    -fx-background-color: #f0f3fa;
-}
-
-.toggle-button:selected {
-    -fx-background-color: #4f7cff;
-    -fx-text-fill: white;
-    -fx-border-color: #4f7cff;
+/* mũi tên gọn hơn */
+.combo-box .arrow-button {
+    -fx-padding: 0 8;
 }
 
 /* ================= LIST VIEW ================= */
 
 .file-list {
     -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 6 0;
+}
+
+/* bỏ nền viewport */
+.file-list > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* mỗi cell không có nền */
+.file-list .list-cell {
+    -fx-background-color: transparent;
     -fx-padding: 4 0;
 }
 
-.file-list .list-cell {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-}
+/* ================= FILE CARD ================= */
+/* node con bên trong cell = card */
 
-/* ================= FILE ROW ================= */
-
-.file-row {
-    -fx-background-color: #ffffff;
+.file-list .list-cell > * {
+    -fx-background-color: white;
     -fx-background-radius: 12;
-    -fx-border-radius: 12;
-    -fx-border-color: #e3e7ef;
-    -fx-padding: 12 16;
-    -fx-spacing: 14;
-    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 12;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0,0,0,0.05),
+        8,
+        0,
+        0,
+        2
+    );
 }
 
-.file-row:hover {
-    -fx-background-color: #f2f5fb;
+/* hover nhẹ */
+.file-list .list-cell:hover > * {
+    -fx-background-color: #f1f5ff;
 }
 
-/* ================= FILE NAME ================= */
+/* ================= TEXT INSIDE FILE CARD ================= */
 
-.file-name {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
+/* text chính (tên file, user, v.v.) */
+.file-list Label {
     -fx-text-fill: #1f2937;
+    -fx-font-size: 13px;
 }
 
-/* ================= TAG (SENT / RECEIVED) ================= */
-
-.sent-tag {
-    -fx-background-color: rgba(46, 125, 50, 0.12);
-    -fx-text-fill: #2e7d32;
-    -fx-padding: 3 8;
-    -fx-background-radius: 6;
-    -fx-font-size: 11px;
-}
-
-.received-tag {
-    -fx-background-color: rgba(21, 101, 192, 0.12);
-    -fx-text-fill: #1565c0;
-    -fx-padding: 3 8;
-    -fx-background-radius: 6;
-    -fx-font-size: 11px;
-}
-
-/* ================= PARTNER ================= */
-
-.label {
-    -fx-text-fill: #444;
-    -fx-font-size: 12px;
-}
-
-/* ================= TIME ================= */
-
-.time-label {
-    -fx-text-fill: #8a9099;
-    -fx-font-size: 11px;
+/* label phụ (Size + Time – thường là label cuối bên phải) */
+.file-list Label:last-child {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 11.5px;
 }
 
 /* ================= SCROLL BAR ================= */
 
+/* bỏ nền scroll */
 .scroll-bar:vertical {
     -fx-background-color: transparent;
 }
 
+/* thanh kéo mảnh */
 .scroll-bar:vertical .thumb {
-    -fx-background-color: #d0d7e2;
+    -fx-background-color: #d1d5db;
     -fx-background-radius: 6;
 }
 
 .scroll-bar:vertical .thumb:hover {
-    -fx-background-color: #b8c1d4;
-}
-.table-header {
-    -fx-background-color: #eef2f8;
-    -fx-border-color: #d8dee9;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 8 0;
+    -fx-background-color: #9ca3af;
 }

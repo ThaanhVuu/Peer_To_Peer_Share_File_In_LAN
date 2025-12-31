@@ -2,5 +2,5 @@
 **/.gradle
 **/build
 **/gradle
-**/.env
+**/.env*
 !.env.example

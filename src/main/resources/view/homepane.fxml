@@ -1,76 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="ltm.controller.HomePaneController"
       spacing="20"
-      stylesheets="@../css/home.css"
-      styleClass="home-root">
-
+      styleClass="home-root"
+      stylesheets="@../css/base.css, @../css/home.css">
 
     <!-- ================= ACTIVE PEERS ================= -->
     <VBox spacing="12"
-          styleClass="home-card">
-
+          styleClass="card">
 
         <HBox spacing="8" alignment="CENTER_LEFT">
             <Label text="Active peers"
                    styleClass="section-title"/>
             <Label text="(online)"
-                   styleClass="hint-text"/>
+                   styleClass="text-muted"/>
         </HBox>
-
 
         <ScrollPane fitToHeight="true"
                     fitToWidth="true"
                     prefHeight="100"
                     hbarPolicy="NEVER"
-                    vbarPolicy="NEVER"
-                    styleClass="home-scroll">
-
+                    vbarPolicy="NEVER">
 
             <HBox fx:id="activePeerBox"
                   spacing="12"
                   alignment="CENTER_LEFT"
                   styleClass="peer-chip-container">
                 <padding>
-                    <Insets top="12" bottom="12" left="12" right="12"/>
+                    <Insets top="10" bottom="10" left="10" right="10"/>
                 </padding>
             </HBox>
+
         </ScrollPane>
     </VBox>
 
-
     <!-- ================= TRANSFER FILE ================= -->
     <VBox spacing="16"
-          styleClass="home-card">
-
+          styleClass="card">
 
         <VBox spacing="4">
             <Label text="Transfer file"
                    styleClass="section-title"/>
             <Label text="Add files, review list and send to selected peers"
-                   styleClass="hint-text"/>
+                   styleClass="text-muted"/>
         </VBox>
 
-
         <HBox spacing="14">
-
 
             <!-- FILE LIST -->
             <VBox spacing="6" HBox.hgrow="ALWAYS">
                 <Label text="Files"
-                       styleClass="field-label"/>
+                       styleClass="text-muted"/>
                 <ListView fx:id="fileListView"
                           prefHeight="170"/>
             </VBox>
-
 
             <!-- ACTIONS -->
             <VBox spacing="10" alignment="TOP_CENTER">
@@ -83,8 +72,8 @@
                         styleClass="danger-btn"
                         onAction="#onDeleteFile"/>
             </VBox>
-        </HBox>
 
+        </HBox>
 
         <Button text="Send All"
                 maxWidth="Infinity"
@@ -92,6 +81,4 @@
                 onAction="#onSendAll"/>
     </VBox>
 
-
 </VBox>
-

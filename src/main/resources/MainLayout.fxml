@@ -5,7 +5,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="ltm.controller.MainController">
+            fx:controller="ltm.controller.MainController"
+            stylesheets="@css/base.css">
 
     <!-- LEFT: cố định -->
     <left>

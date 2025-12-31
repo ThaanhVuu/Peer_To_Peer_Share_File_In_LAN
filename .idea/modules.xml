@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/p2p.iml" filepath="$PROJECT_DIR$/.idea/modules/p2p.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/p2p.main.iml" filepath="$PROJECT_DIR$/.idea/modules/p2p.main.iml" />
     </modules>
   </component>
 </project>

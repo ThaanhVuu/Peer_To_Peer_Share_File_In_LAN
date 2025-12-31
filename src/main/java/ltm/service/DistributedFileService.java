@@ -82,7 +82,6 @@ public class DistributedFileService implements IDistributedFileService{
         }
     }
 
-    // HÀM BÁC CẦN ĐÂY: VIẾT ĐẦY ĐỦ LOGIC
     private void processUploadParallel(String fileId, File file) throws Exception {
         List<Future<Void>> futures = new ArrayList<>();
         Semaphore limiter = new Semaphore(DistributedFileService.MAX_CONCURRENT_CHUNKS);

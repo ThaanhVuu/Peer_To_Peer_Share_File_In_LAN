@@ -145,13 +145,13 @@ public class SearchPaneController {
 
         Image sentIcon = new Image(
                 Objects.requireNonNull(
-                        this.getClass().getResource("/avatar/15.png")
+                        this.getClass().getResource("/themes/15.png")
                 ).toExternalForm()
         );
 
         Image receivedIcon = new Image(
                 Objects.requireNonNull(
-                        this.getClass().getResource("/avatar/14.png")
+                        this.getClass().getResource("/themes/14.png")
                 ).toExternalForm()
         );
 

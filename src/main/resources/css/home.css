@@ -1,157 +1,59 @@
 /* ==================================================
-  HOME PANE – MESSAGE P2P
-  ================================================== */
-
+   HOME PANE – CLEAN & CONSISTENT
+   ================================================== */
 
 /* ================= ROOT ================= */
+
 .home-root {
-    -fx-background-color: #f5f7fa;
     -fx-padding: 20;
 }
 
-
-/* ================= HEADER ================= */
-.home-title {
-    -fx-font-size: 22;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1976d2;
-}
-
-
-/* ================= CARD ================= */
-.home-card {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 14;
-    -fx-padding: 16;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 16, 0, 0, 4);
-}
-
-
-/* ================= SECTION TITLES ================= */
-.section-title {
-    -fx-font-size: 16;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1976d2;
-}
-
-
-.field-label {
-    -fx-font-size: 12;
-    -fx-text-fill: #607d8b;
-}
-
-
 /* ================= ACTIVE PEERS ================= */
-.home-scroll {
+
+.peer-chip-container {
     -fx-background-color: transparent;
 }
 
-
-.home-scroll > .viewport {
-    -fx-background-color: #f5f7fa; /* giống nền ngoài */
+/* avatar peer (nếu bạn gán class ở cell) */
+.peer-avatar-wrapper {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-padding: 2;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
 }
 
-
-.active-peer-box {
-    -fx-padding: 6 4;
+.peer-name {
+    -fx-font-size: 13px;
+    -fx-text-fill: #1f2937;
 }
-
 
 /* ================= LIST VIEW ================= */
+
 .list-view {
-    -fx-background-color: #ffffff;
+    -fx-background-color: white;
     -fx-background-radius: 10;
     -fx-border-radius: 10;
-    -fx-border-color: #e0e0e0;
+    -fx-border-color: #e5e7eb;
 }
-
 
 .list-view .list-cell {
     -fx-background-color: transparent;
     -fx-padding: 6 10;
 }
 
-
 .list-view .list-cell:hover {
-    -fx-background-color: #e3f2fd;
+    -fx-background-color: #f1f5f9;
 }
-
 
 .list-view .list-cell:selected {
-    -fx-background-color: #bbdefb;
+    -fx-background-color: #e0e7ff;
 }
 
+/* ================= SCROLL ================= */
 
-/* ================= BUTTONS ================= */
-.primary-btn {
-    -fx-background-color: #1976d2;
-    -fx-text-fill: white;
-    -fx-background-radius: 10;
-    -fx-padding: 8 14;
-}
-
-
-.primary-btn:hover {
-    -fx-background-color: #1565c0;
-}
-
-
-.secondary-btn {
-    -fx-background-color: #e3f2fd;
-    -fx-text-fill: #1976d2;
-    -fx-background-radius: 10;
-    -fx-padding: 6 12;
-}
-
-
-.secondary-btn:hover {
-    -fx-background-color: #bbdefb;
-}
-
-
-/* ================= TEXT FIELD ================= */
-.text-field {
-    -fx-background-radius: 10;
-    -fx-padding: 8 10;
-}
-
-
-/* ================= HIDE SCROLL BAR ================= */
-.scroll-bar {
-    -fx-opacity: 0;
-    -fx-pref-width: 0;
-    -fx-pref-height: 0;
-}
-.small-btn {
-    -fx-padding: 4 10;
-    -fx-font-size: 12;
-    -fx-background-radius: 8;
-}
-
-
-/* ================= HINT TEXT ================= */
-.hint-text {
-    -fx-font-size: 12;
-    -fx-text-fill: #90a4ae;
-}
-
-
-/* ================= PEER CONTAINER ================= */
-.peer-chip-container {
+.scroll-pane,
+.scroll-pane > .viewport {
     -fx-background-color: transparent;
 }
-
-
-/* ================= DANGER BUTTON ================= */
-.danger-btn {
-    -fx-background-color: #ffebee;
-    -fx-text-fill: #c62828;
-    -fx-background-radius: 10;
-    -fx-padding: 6 12;
-}
-
-
-.danger-btn:hover {
-    -fx-background-color: #ffcdd2;
-}
-

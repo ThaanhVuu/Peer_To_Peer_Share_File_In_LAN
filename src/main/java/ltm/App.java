@@ -1,9 +1,6 @@
 package ltm;
 
 import atlantafx.base.theme.PrimerLight;
-import io.github.palexdev.materialfx.theming.JavaFXThemes;
-import io.github.palexdev.materialfx.theming.MaterialFXStylesheets;
-import io.github.palexdev.materialfx.theming.UserAgentBuilder;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -11,8 +8,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import lombok.extern.slf4j.Slf4j;
-import ltm.config.AppConfig;
-import ltm.config.MockData;
 import org.kordamp.bootstrapfx.BootstrapFX;
 
 import java.util.Objects;
@@ -54,10 +49,6 @@ public class App extends Application {
     }
 
     public static void main(String[] args) {
-        AppConfig.PORT_TCP = Integer.parseInt(args[0]);
-        MockData.username = args[1];
-        MockData.password = args[2];
-        App.log.info(String.valueOf(AppConfig.PORT_TCP));
         Application.launch(args);
     }
 }

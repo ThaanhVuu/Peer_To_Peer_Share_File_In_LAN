@@ -3,12 +3,15 @@ package ltm.controller;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import lombok.Setter;
@@ -115,9 +118,18 @@ public class HomePaneController {
             }
 
             ImageView avatarView = new ImageView(avatarImage);
-            avatarView.setFitWidth(48);
-            avatarView.setFitHeight(48);
-            avatarView.setPreserveRatio(true);
+            avatarView.setFitWidth(52);
+            avatarView.setFitHeight(52);
+            avatarView.setPreserveRatio(false);
+
+            // CLIP TRÒN (QUAN TRỌNG)
+            Circle clip = new Circle(26, 26, 26);
+            avatarView.setClip(clip);
+
+            // ===== Avatar Wrapper (VIỀN) =====
+            StackPane avatarWrapper = new StackPane(avatarView);
+            avatarWrapper.setPadding(new Insets(2));
+            avatarWrapper.getStyleClass().add("peer-avatar-wrapper");
 
             // ===== Username =====
             Label usernameLabel = new Label(peer.getUser().getUsername());
@@ -126,26 +138,21 @@ public class HomePaneController {
             // ===== Peer Box =====
             VBox peerBox = new VBox(6);
             peerBox.setAlignment(Pos.CENTER);
-            peerBox.getStyleClass().add("peer-chip");
+            peerBox.setStyle("-fx-cursor: hand;");
 
-            peerBox.getChildren().addAll(avatarView, usernameLabel);
+            peerBox.getChildren().addAll(avatarWrapper, usernameLabel);
 
-            /* ================= CLICK HANDLER ================= */
             peerBox.setOnMouseClicked(e -> {
-//                HomePaneController.log.info("Click peer: {}", peer.getUser().getUsername());
-//
                 MainController main = MainController.getInstance();
                 if (main != null) {
                     main.showChatPane(peer.getUser().getUsername());
                 }
             });
 
-            // UX: hover cursor
-            peerBox.setStyle("-fx-cursor: hand;");
-
             this.activePeerBox.getChildren().add(peerBox);
         }
     }
+
 
 
 

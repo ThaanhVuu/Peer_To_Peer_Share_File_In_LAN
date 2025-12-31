@@ -109,13 +109,13 @@ public class DistributedController {
 
         Image ownerIcon = new Image(
                 Objects.requireNonNull(
-                        this.getClass().getResource("/avatar/15.png")
+                        this.getClass().getResource("/themes/15.png")
                 ).toExternalForm()
         );
 
         Image remoteIcon = new Image(
                 Objects.requireNonNull(
-                        this.getClass().getResource("/avatar/14.png")
+                        this.getClass().getResource("/themes/14.png")
                 ).toExternalForm()
         );
 

@@ -8,7 +8,6 @@ import javafx.scene.control.TextField;
 import lombok.extern.slf4j.Slf4j;
 import ltm.App;
 import ltm.config.DatabaseConnector;
-import ltm.config.MockData;
 import ltm.config.PostgreConnector;
 import ltm.config.SqliteConnector;
 import javafx.animation.Interpolator;
@@ -20,10 +19,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
-import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import javafx.animation.*;
-import javafx.scene.CacheHint;
 
 import javafx.fxml.FXML;
 import ltm.controller.logic.DistributedFileController;
@@ -36,6 +33,9 @@ import ltm.service.AuthService;
 import ltm.service.DistributedFileService;
 import ltm.service.IDistributedFileService;
 import ltm.utils.Helper;
+import ltm.utils.AlertCus;
+import javafx.stage.Stage;
+import javafx.animation.FadeTransition;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -69,26 +69,191 @@ public class SignInController {
         String password = this.passwordField.getText();
 
         try {
-            User user = (this.authService.login(MockData.username, MockData.password));
-            Peer p = Peer.builder().user(user).build();
-            Helper.showAlert(Alert.AlertType.INFORMATION, "Sign in success");
-            PeerController controller = SignInController.getController(p);
-            DistributedFileController fileController = SignInController.getDistributedFileController(user);
-
-            FXMLLoader loader = new FXMLLoader(this.getClass().getResource("/qc.fxml"));
-            Parent root = loader.load();
-            qc1 mainCtrl = loader.getController();
-
-            if (mainCtrl != null) {
-                mainCtrl.setController(controller);
-                mainCtrl.setFileController(fileController);// 'controller' là biến logic bạn đang có
+            if(username.isEmpty() && password.isEmpty()){
+                Helper.showAlert(Alert.AlertType.WARNING, "Please enter the credential");
+                return;
             }
+            User user = (this.authService.login(username, password));
+            Peer p = Peer.builder().user(user).build();
 
-            this.usernameField.getScene().setRoot(root);
+            // Chuẩn bị controllers NGAY trong khi hiện alert (background thread)
+            // Để khi ấn OK có thể chuyển trang ngay lập tức
+            this.prepareControllersAndShowAlert(p, user);
+
         } catch (Exception e) {
-            Helper.showAlert(Alert.AlertType.ERROR, "Something went wrong");
+            Helper.showAlert(Alert.AlertType.ERROR, e.getMessage());
             SignInController.log.error("Error: {}", e.getMessage(), e);
         }
+    }
+
+    private void prepareControllersAndShowAlert(Peer p, User user) {
+        // Chuẩn bị controllers trong background thread NGAY LẬP TỨC
+        javafx.concurrent.Task<Void> prepareTask = new javafx.concurrent.Task<Void>() {
+            private PeerController controller;
+            private DistributedFileController fileController;
+
+            @Override
+            protected Void call() throws Exception {
+                // Chuẩn bị controllers (có thể tốn thời gian) - chạy trong background
+                this.controller = SignInController.getController(p);
+                this.fileController = SignInController.getDistributedFileController(user);
+                return null;
+            }
+
+            @Override
+            protected void succeeded() {
+                // Load FXML trên JavaFX thread sau khi controllers đã sẵn sàng
+                Platform.runLater(() -> {
+                    try {
+                        FXMLLoader loader = new FXMLLoader(SignInController.class.getResource("/qc.fxml"));
+                        Parent qcRoot = loader.load();
+                        qc1 mainCtrl = loader.getController();
+
+                        if (mainCtrl != null) {
+                            mainCtrl.setController(this.controller);
+                            mainCtrl.setFileController(this.fileController);
+                        }
+
+                        // Lưu qcRoot và controller để dùng khi alert đóng
+                        SignInController.this.preparedQCRoot = qcRoot;
+                        SignInController.this.preparedQCController = mainCtrl;
+                    } catch (Exception ex) {
+                        SignInController.log.error("Error loading QC page: {}", ex.getMessage(), ex);
+                    }
+                });
+            }
+
+            @Override
+            protected void failed() {
+                Platform.runLater(() -> {
+                    SignInController.log.error("Error preparing controllers: {}", this.getException().getMessage(), this.getException());
+                });
+            }
+        };
+
+        // Chạy task trong background thread NGAY
+        new Thread(prepareTask).start();
+
+        // Hiện alert ngay lập tức (không đợi controllers)
+        this.showSuccessAlert();
+    }
+
+    // Lưu qcRoot và controller đã chuẩn bị sẵn
+    private volatile Parent preparedQCRoot;
+    private volatile qc1 preparedQCController;
+
+    private void showSuccessAlert() {
+        try {
+            FXMLLoader loader = new FXMLLoader(this.getClass().getResource("/Alert.fxml"));
+            Parent alertRoot = loader.load();
+            AlertCus alertController = loader.getController();
+
+            Stage alertStage = new Stage();
+            alertController.setStage(alertStage);
+            alertController.setAlertContent("Notification", "Sign in success");
+
+            alertStage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+            alertStage.initStyle(javafx.stage.StageStyle.TRANSPARENT);
+
+            javafx.scene.Scene alertScene = new javafx.scene.Scene(alertRoot);
+            alertScene.setFill(javafx.scene.paint.Color.TRANSPARENT);
+            alertStage.setScene(alertScene);
+
+            // Lắng nghe sự kiện đóng alert
+            alertStage.setOnHidden(e -> {
+                // Khi alert đóng, chuyển trang ngay nếu đã chuẩn bị xong
+                if (this.preparedQCRoot != null && this.preparedQCController != null) {
+                    this.transitionToQC(this.preparedQCRoot, this.preparedQCController);
+                } else {
+                    // Nếu chưa chuẩn bị xong, đợi một chút rồi thử lại
+                    this.waitAndTransition();
+                }
+            });
+
+            // Hiện alert ngay lập tức (không blocking)
+            alertStage.show();
+        } catch (Exception e) {
+            SignInController.log.error("Error showing alert: {}", e.getMessage(), e);
+        }
+    }
+
+    private void waitAndTransition() {
+        // Đợi tối đa 2 giây để controllers được chuẩn bị
+        javafx.concurrent.Task<Void> waitTask = new javafx.concurrent.Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+                int attempts = 0;
+                while (SignInController.this.preparedQCRoot == null && attempts < 400) {
+                    Thread.sleep(50); // Đợi 50ms mỗi lần
+                    attempts++;
+                }
+                return null;
+            }
+
+            @Override
+            protected void succeeded() {
+                Platform.runLater(() -> {
+                    if (SignInController.this.preparedQCRoot != null && SignInController.this.preparedQCController != null) {
+                        SignInController.this.transitionToQC(SignInController.this.preparedQCRoot, SignInController.this.preparedQCController);
+                    } else {
+                        Helper.showAlert(Alert.AlertType.ERROR, "Something went wrong");
+                    }
+                });
+            }
+        };
+        new Thread(waitTask).start();
+    }
+
+
+    private void transitionToQC(Parent qcRoot, qc1 qcController) {
+        if (this.mainRow == null) {
+            // Fallback nếu không có mainRow
+            this.usernameField.getScene().setRoot(qcRoot);
+            // Đảm bảo video qc chạy
+            if (qcController != null) {
+                qcController.ensureVideoPlays();
+            }
+            return;
+        }
+
+        // Tắt video để tránh lag
+        if (this.bgPlayer != null) {
+            this.bgPlayer.pause();
+        }
+
+        // Fade out trang đăng nhập - giảm thời gian xuống 200ms để nhanh hơn
+        FadeTransition fadeOut = new FadeTransition(Duration.millis(200), this.mainRow);
+        fadeOut.setFromValue(1.0);
+        fadeOut.setToValue(0.0);
+        fadeOut.setInterpolator(Interpolator.EASE_OUT);
+
+        fadeOut.setOnFinished(e -> {
+            // Set opacity trước khi set root để tránh flash
+            qcRoot.setOpacity(0.0);
+
+            // Chuyển root
+            this.usernameField.getScene().setRoot(qcRoot);
+
+            // Đảm bảo video qc chạy sau khi set root
+            if (qcController != null) {
+                qcController.ensureVideoPlays();
+            }
+
+            // Fade in trang qc - giảm thời gian xuống 200ms để nhanh hơn
+            Platform.runLater(() -> {
+                FadeTransition fadeIn = new FadeTransition(Duration.millis(200), qcRoot);
+                fadeIn.setFromValue(0.0);
+                fadeIn.setToValue(1.0);
+                fadeIn.setInterpolator(Interpolator.EASE_IN);
+                fadeIn.play();
+            });
+
+            // Cleanup video
+            this.cleanupVideo();
+            this.resetTransforms();
+        });
+
+        fadeOut.play();
     }
 
     private static DistributedFileController getDistributedFileController(User user) {
@@ -102,15 +267,33 @@ public class SignInController {
 
     private static PeerController getController(Peer p) {
         DatabaseConnector sqliteConnector = new SqliteConnector();
-        IMessageRepository messageRepository = new MessageRepository(sqliteConnector);
-        Consumer<Message> uiCallBack = message -> {
-        };
 
-        PeerController controller = new PeerController(p, messageRepository, uiCallBack);
+
+        IMessageRepository messageRepository =
+                new MessageRepository(sqliteConnector);
+
+        UserRepository userRepository =
+                new UserRepository(sqliteConnector);
+
+        AuthService authService = new AuthService(userRepository);
+        ChatThemeRepository chatThemeRepository =
+                new ChatThemeRepository(sqliteConnector);
+        Consumer<Message> uiCallBack = message -> {};
+
+        PeerController controller = new PeerController(
+                p,
+                messageRepository,
+                uiCallBack,
+                userRepository,
+                authService,// ⭐ THAM SỐ THỨ 4
+                chatThemeRepository
+        );
 
         controller.startService();
         return controller;
     }
+
+
 
     private static List<DatabaseConnector> initListDataSource() {
         List<DatabaseConnector> list = new ArrayList<>();
@@ -179,13 +362,7 @@ public class SignInController {
         this.bgVideo.fitWidthProperty().bind(this.bgContainer.widthProperty());
         this.bgVideo.fitHeightProperty().bind(this.bgContainer.heightProperty());
 
-        // clip bo góc video (đổi 56/72 tuỳ thích)
-        Rectangle clip = new Rectangle();
-        clip.setArcWidth(72);
-        clip.setArcHeight(72);
-        clip.widthProperty().bind(this.bgContainer.widthProperty());
-        clip.heightProperty().bind(this.bgContainer.heightProperty());
-        this.bgContainer.setClip(clip);
+
 
         // play chắc chắn
         this.bgPlayer.setOnReady(() -> {
@@ -260,42 +437,102 @@ public class SignInController {
     // ===== ADD: animated navigation =====
     @FXML
     public void handleSignUpClickedAnimated() {
-        this.mainRow.setDisable(false);
+        if (this.mainRow == null || this.formCard == null || this.bgContainer == null) {
+            App.setRoot("/register.fxml");
+            return;
+        }
 
-        this.formCard.setCache(true);
-        this.formCard.setCacheHint(CacheHint.SPEED);
-        this.bgContainer.setCache(true);
-        this.bgContainer.setCacheHint(CacheHint.SPEED);
+        // Tạm dừng video và tắt smooth để tránh chập chờn
+        if (this.bgPlayer != null) {
+            this.bgPlayer.pause();
+        }
+        if (this.bgVideo != null) {
+            this.bgVideo.setSmooth(false); // Tắt smooth rendering để tránh chập chờn
+        }
 
-        double dx = (this.mainRow.getWidth() / 2.0) - 45;
+        // Tắt cache và effects để tối ưu tối đa
+        this.mainRow.setCache(false);
+        this.formCard.setCache(false);
+        this.bgContainer.setCache(false);
+        this.mainRow.setEffect(null);
+        this.formCard.setEffect(null);
+        this.bgContainer.setEffect(null);
 
-        double dxForm = (this.mainRow.getWidth() / 2.0) + 30;
-        Interpolator smooth = Interpolator.SPLINE(0.22, 1, 0.36, 1);
+        // Easing curve cực mượt - tối ưu cho 60fps
+        Interpolator silkySmooth = Interpolator.SPLINE(0.23, 1, 0.32, 1);
 
-        TranslateTransition moveForm = new TranslateTransition(Duration.millis(700), this.formCard);
-        moveForm.setByX(dxForm);
-        moveForm.setInterpolator(smooth);
+        // Form slide mượt mà
+        TranslateTransition formSlide = new TranslateTransition(Duration.millis(550), this.formCard);
+        formSlide.setByX(460);
+        formSlide.setInterpolator(silkySmooth);
 
-        TranslateTransition moveVideo = new TranslateTransition(Duration.millis(700), this.bgContainer);
-        moveVideo.setByX(-dx);
-        moveVideo.setInterpolator(smooth);
+        // Video slide mượt mà - không quá nhanh để tránh chập chờn
+        TranslateTransition videoSlide = new TranslateTransition(Duration.millis(500), this.bgContainer);
+        videoSlide.setByX(-460);
+        videoSlide.setInterpolator(silkySmooth);
 
-        ParallelTransition pt = new ParallelTransition(moveForm, moveVideo);
+        // Video fade mượt - không quá mạnh
+        FadeTransition videoFade = new FadeTransition(Duration.millis(500), this.bgContainer);
+        videoFade.setFromValue(1.0);
+        videoFade.setToValue(0.5); // Không fade quá mạnh để tránh flicker
+        videoFade.setInterpolator(silkySmooth);
+
+        // Scene fade nhẹ nhàng
+        FadeTransition sceneFade = new FadeTransition(Duration.millis(550), this.mainRow);
+        sceneFade.setFromValue(1.0);
+        sceneFade.setToValue(0.6); // Fade nhẹ hơn
+        sceneFade.setInterpolator(silkySmooth);
+
+        ParallelTransition pt = new ParallelTransition(formSlide, videoSlide, videoFade, sceneFade);
 
         pt.setOnFinished(ev -> {
-            this.formCard.setCache(false);
-            this.bgContainer.setCache(false);
-
-            // đổi scene: cleanup để không kẹt pipeline
-            this.cleanupVideo();
-
-            try {
-                App.setRoot("/register.fxml");
-            } catch (Exception ex) {
-                ex.printStackTrace();
+            // Bật lại smooth cho video trước khi cleanup
+            if (this.bgVideo != null) {
+                this.bgVideo.setSmooth(true);
             }
+
+            this.cleanupVideo();
+            this.resetTransforms();
+            App.setRoot("/register.fxml");
         });
 
         pt.play();
+    }
+    private void ensureLayoutReady() {
+        if (this.mainRow != null) {
+            // Force layout calculation
+            this.mainRow.applyCss();
+            this.mainRow.layout();
+
+            // Ensure all children are properly sized
+            this.mainRow.getChildren().forEach(node -> {
+                if (node instanceof Parent) {
+                    node.applyCss();
+                    ((Parent) node).layout();
+                }
+            });
+        }
+    }
+
+    private void resetTransforms() {
+        if (this.mainRow != null) {
+            this.mainRow.setOpacity(1.0);
+            this.mainRow.setTranslateX(0);
+            this.mainRow.setTranslateY(0);
+            this.mainRow.setScaleX(1.0);
+            this.mainRow.setScaleY(1.0);
+        }
+        if (this.formCard != null) {
+            this.formCard.setTranslateX(0);
+            this.formCard.setTranslateY(0);
+            this.formCard.setScaleX(1.0);
+            this.formCard.setScaleY(1.0);
+        }
+        if (this.bgContainer != null) {
+            this.bgContainer.setTranslateX(0);
+            this.bgContainer.setTranslateY(0);
+            this.bgContainer.setScaleX(1.0);
+            this.bgContainer.setScaleY(1.0);
+        }
     }
 }

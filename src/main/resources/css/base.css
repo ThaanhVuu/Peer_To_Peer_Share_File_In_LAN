@@ -1,0 +1,111 @@
+/* ==================================================
+   BASE DESIGN SYSTEM – TOÀN APP
+   ================================================== */
+
+/* ================= ROOT ================= */
+
+.root {
+    -fx-font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #f5f7fb;
+}
+
+/* ================= COLORS ================= */
+
+.text-main {
+    -fx-text-fill: #1f2937;
+}
+
+.text-muted {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 12px;
+}
+
+/* ================= TITLES ================= */
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+}
+
+.page-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+}
+
+/* ================= INPUT ================= */
+
+.text-field,
+.password-field,
+.combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #e5e7eb;
+    -fx-padding: 8 12;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused {
+    -fx-border-color: #2563eb;
+}
+
+/* ================= BUTTON ================= */
+
+.primary-btn {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-background-radius: 12;
+    -fx-padding: 8 18;
+    -fx-font-weight: 600;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.secondary-btn {
+    -fx-background-color: #eef2ff;
+    -fx-text-fill: #2563eb;
+    -fx-background-radius: 12;
+    -fx-padding: 8 16;
+}
+
+.secondary-btn:hover {
+    -fx-background-color: #e0e7ff;
+}
+
+.danger-btn {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+    -fx-background-radius: 12;
+    -fx-padding: 8 16;
+}
+
+.danger-btn:hover {
+    -fx-background-color: #fecaca;
+}
+
+/* ================= CARD ================= */
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 14, 0, 0, 4);
+}
+
+/* ================= AVATAR ================= */
+
+.avatar {
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+}
+
+/* ================= SCROLL ================= */
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}

@@ -1,147 +1,110 @@
+/* ==================================================
+   DISTRIBUTED PANE – FINAL CLEAN VERSION
+   ================================================== */
+
 /* ================= ROOT ================= */
 
 .distributed-root {
-    -fx-background-color: #f6f8fb;
     -fx-padding: 20;
-    -fx-font-family: "Segoe UI", "Inter", "Roboto", sans-serif;
 }
 
-/* ================= SEARCH + COMBO ================= */
+/* ================= SEARCH BAR ================= */
 
-.distributed-root .text-field
-{
-    -fx-background-color: white;
-    -fx-background-radius: 12;
-    -fx-border-radius: 12;
-    -fx-border-color: #dfe3eb;
-    -fx-padding: 8 14;
-    -fx-font-size: 13px;
-}
-.distributed-root .combo-box {
-    -fx-background-color: white;
-    -fx-background-radius: 12;
-    -fx-border-radius: 12;
-    -fx-border-color: #dfe3eb;
-    -fx-padding: 0 14;
-    -fx-font-size: 13px;
+.distributed-search {
+    -fx-padding: 12;
 }
 
-.distributed-root .text-field:focused,
-.distributed-root .combo-box:focused {
-    -fx-border-color: #3b82f6;
+/* đồng bộ chiều cao input */
+.distributed-search .text-field,
+.distributed-search .combo-box {
+    -fx-pref-height: 36;
 }
 
-/* arrow của combobox */
-.combo-box .arrow-button {
-    -fx-background-color: transparent;
-}
+/* ================= FILE LIST ================= */
 
-.combo-box .arrow {
-    -fx-background-color: #64748b;
-}
-
-/* popup list */
-.combo-box-popup .list-view {
-    -fx-background-radius: 12;
-    -fx-border-radius: 12;
-    -fx-border-color: #dfe3eb;
-    -fx-padding: 6;
-}
-
-/* ================= LIST VIEW CONTAINER ================= */
-
-/* bỏ cảm giác “khung cứng” */
 .distributed-file-list {
     -fx-background-color: transparent;
+    -fx-border-color: transparent;
     -fx-padding: 6 0;
 }
 
-/* mỗi cell gần nhau hơn */
+/* bỏ nền viewport */
+.distributed-file-list > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* mỗi cell không có nền */
 .distributed-file-list .list-cell {
     -fx-background-color: transparent;
-    -fx-padding: 4 10;
+    -fx-padding: 4 0;
 }
 
 /* ================= FILE CARD ================= */
+/* node con bên trong cell = card */
 
-.distributed-file-row {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 14;
-    -fx-border-radius: 14;
-    -fx-border-color: #e5e9f2;
-    -fx-border-width: 1;
-    -fx-padding: 12 16;
+.distributed-file-list .list-cell > * {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 8 12;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0,0,0,0.05),
+        8,
+        0,
+        0,
+        2
+    );
 }
 
-/* hover */
-.distributed-file-row:hover {
-    -fx-background-color: #f1f4fa;
-}
-.distributed-file-row {
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);
-}
-
-
-/* ================= SELECTED ================= */
-
-.distributed-file-list .list-cell:selected {
-    -fx-background-color: transparent;
-}
-
-.distributed-file-list .list-cell:selected .distributed-file-row {
-    -fx-background-color: #e8edff;
-    -fx-border-color: #4f7cff;
-    -fx-border-width: 1.5;
+/* hover nhẹ */
+.distributed-file-list .list-cell:hover > * {
+    -fx-background-color: #f1f5ff;
 }
 
 /* ================= TEXT ================= */
 
-.file-name {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-fill: #1e293b;
+/* text chính */
+.distributed-file-list Label {
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 13px;
 }
 
-.file-meta {
-    -fx-font-size: 12px;
-    -fx-text-fill: #64748b;
+/* text phụ (size, time...) */
+.distributed-file-list Label:last-child {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 11.5px;
 }
 
 /* ================= ACTION BAR ================= */
 
 .distributed-action-bar {
-    -fx-padding: 12 0 0 0;
-    -fx-spacing: 12;
+    -fx-padding: 8 0 0 0;
 }
 
 /* ================= BUTTONS ================= */
 
 .download-btn {
-    -fx-background-color: #4f7cff;
+    -fx-background-color: #2563eb;
     -fx-text-fill: white;
-    -fx-background-radius: 10;
+    -fx-background-radius: 12;
     -fx-padding: 8 20;
-    -fx-font-size: 13px;
-    -fx-cursor: hand;
+    -fx-font-weight: 600;
 }
 
 .download-btn:hover {
-    -fx-background-color: #3b6df0;
+    -fx-background-color: #1d4ed8;
 }
 
 .delete-btn {
-    -fx-background-color: #ffffff;
-    -fx-text-fill: #ef4444;
-    -fx-background-radius: 10;
-    -fx-border-radius: 10;
-    -fx-border-color: #fecaca;
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+    -fx-background-radius: 12;
     -fx-padding: 8 20;
-    -fx-font-size: 13px;
-    -fx-cursor: hand;
 }
 
 .delete-btn:hover {
-    -fx-background-color: #fee2e2;
+    -fx-background-color: #fecaca;
 }
 
 /* ================= SCROLL BAR ================= */
@@ -151,10 +114,24 @@
 }
 
 .scroll-bar:vertical .thumb {
-    -fx-background-color: #c7d2fe;
+    -fx-background-color: #d1d5db;
     -fx-background-radius: 6;
 }
 
 .scroll-bar:vertical .thumb:hover {
-    -fx-background-color: #a5b4fc;
+    -fx-background-color: #9ca3af;
+}
+
+.distributed-file-list .list-cell:selected > .distributed-file-row {
+    -fx-background-color: #2563eb; /* Màu xanh đậm giống nút download */
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.3), 12, 0, 0, 4);
+}
+
+/* 4. Đổi màu chữ sang trắng khi Card được chọn để dễ đọc */
+.distributed-file-list .list-cell:selected .file-name {
+    -fx-fill: white !important;
+}
+
+.distributed-file-list .list-cell:selected .file-meta {
+    -fx-text-fill: #e0e7ff !important;
 }

@@ -3,7 +3,9 @@ plugins {
     application
     id("org.openjfx.javafxplugin") version "0.1.0"
 //    id("io.github.goooler.shadow") version "8.1.8"
+    id("org.jreleaser") version "1.21.0"
 }
+
 
 
 group = "dhkthn"
@@ -30,7 +32,7 @@ javafx {
 }
 
 application {
-    mainClass.set("ltm.App")
+    mainClass.set("ltm.Main")
 }
 
 dependencies {

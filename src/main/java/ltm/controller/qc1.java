@@ -1,5 +1,6 @@
 package ltm.controller;
 
+import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -119,6 +120,24 @@ public class qc1 {
             qc1.log.error("Error when try playing intro", ex);
             this.skipToNext();
         }
+    }
+
+    // Method public để trigger play video từ bên ngoài (sau khi scene được set)
+    public void ensureVideoPlays() {
+        Platform.runLater(() -> {
+            // Đợi một chút để đảm bảo scene đã được attach đầy đủ
+            PauseTransition delay = new PauseTransition(Duration.millis(150));
+            delay.setOnFinished(e -> {
+                // Cập nhật windowShowing
+                if (this.root.getScene() != null && this.root.getScene().getWindow() != null) {
+                    this.windowShowing = this.root.getScene().getWindow().isShowing();
+                }
+                // Thử play lại
+                this.started = false; // Reset để có thể play lại
+                this.tryPlay();
+            });
+            delay.play();
+        });
     }
 
     private void skipToNext() {

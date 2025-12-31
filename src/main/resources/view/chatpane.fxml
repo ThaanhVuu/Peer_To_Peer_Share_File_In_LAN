@@ -6,223 +6,272 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.image.*?>
 
-
 <SplitPane fx:id="mainSplit"
            xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
            fx:controller="ltm.controller.ChatPaneController"
-           stylesheets="@../css/chat.css">
-
+           stylesheets="@../css/base.css, @../css/chat.css">
 
     <!-- ================= CHAT AREA ================= -->
-    <BorderPane>
-
+    <BorderPane styleClass="chat-root">
 
         <!-- ===== HEADER ===== -->
         <top>
-            <HBox styleClass="chat-header"
-                  alignment="CENTER_LEFT"
-                  spacing="12">
-
+            <HBox alignment="CENTER_LEFT"
+                  spacing="12"
+                  styleClass="chat-header card">
 
                 <!-- AVATAR -->
-                <StackPane>
+                <StackPane styleClass="avatar">
                     <ImageView fx:id="chatAvatar"
-                               fitWidth="42"
-                               fitHeight="42"
+                               fitWidth="40"
+                               fitHeight="40"
                                preserveRatio="true"/>
                 </StackPane>
-
 
                 <!-- NAME + STATUS -->
                 <VBox spacing="2">
                     <Label fx:id="chatName"
                            text="Select a chat"
-                           styleClass="chat-name"/>
+                           styleClass="chat-title"/>
                     <Label fx:id="chatStatus"
                            text="Online"
-                           styleClass="chat-status"/>
+                           styleClass="text-muted"/>
                 </VBox>
-
 
                 <Pane HBox.hgrow="ALWAYS"/>
 
-
-                <Button text="i"
+                <Button text="ℹ"
                         styleClass="icon-btn"
                         onAction="#toggleInfoPane"/>
             </HBox>
         </top>
 
-
-        <!-- ===== MESSAGE ===== -->
+        <!-- ===== MESSAGE AREA ===== -->
         <center>
             <ScrollPane fx:id="chatScroll"
                         fitToWidth="true"
+                        vbarPolicy="AS_NEEDED"
                         styleClass="chat-scroll">
+
                 <VBox fx:id="messageContainer"
                       spacing="10"
                       styleClass="message-container">
                     <padding>
-                        <Insets top="12" left="12" right="12" bottom="12"/>
+                        <Insets top="14" left="14" right="14" bottom="14"/>
                     </padding>
                 </VBox>
+
             </ScrollPane>
         </center>
 
-
-        <!-- ===== INPUT + MEDIA PREVIEW ===== -->
+        <!-- ===== INPUT AREA ===== -->
         <bottom>
-            <VBox spacing="6">
-
+            <VBox spacing="8"
+                  styleClass="chat-input-wrapper">
 
                 <!-- MEDIA PREVIEW -->
                 <VBox fx:id="mediaPreviewBox"
                       spacing="6"
-                      styleClass="media-preview-box">
-                    <padding>
-                        <Insets left="12" right="12"/>
-                    </padding>
-                </VBox>
-
+                      styleClass="media-preview"/>
 
                 <!-- INPUT BAR -->
-                <HBox styleClass="input-bar"
+                <HBox spacing="10"
                       alignment="CENTER_LEFT"
-                      spacing="10">
-                    <padding>
-                        <Insets top="8" left="12" right="12" bottom="8"/>
-                    </padding>
-
+                      styleClass="chat-input card">
 
                     <Button fx:id="chooseFileBtn"
                             text="+"
                             styleClass="icon-btn"
                             onAction="#chooseFile"/>
 
-
                     <TextField fx:id="messageInput"
                                promptText="Message..."
                                HBox.hgrow="ALWAYS"
+                               styleClass="text-field"
                                onKeyPressed="#handleKeyPressed"/>
-
 
                     <Button fx:id="sendBtn"
                             text="Send"
-                            styleClass="send-btn"
+                            styleClass="primary-btn"
                             onAction="#onSendMessage"/>
                 </HBox>
-
 
             </VBox>
         </bottom>
 
-
     </BorderPane>
 
-
     <!-- ================= INFO PANE ================= -->
-    <VBox fx:id="infoPane"
-          minWidth="260"
-          spacing="12"
-          styleClass="info-pane">
+    <ScrollPane fx:id="infoScroll"
+                minWidth="320"
+                fitToWidth="true"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                styleClass="info-scroll">
 
+        <content>
+            <VBox fx:id="infoPane"
+                  spacing="20"
+                  alignment="TOP_CENTER"
+                  styleClass="info-root card">
 
-        <Label text="Details"
-               styleClass="info-title"/>
+                <!-- ===== USER INFO ===== -->
+                <VBox spacing="8"
+                      alignment="CENTER"
+                      styleClass="info-user">
 
+                    <StackPane styleClass="info-avatar-frame">
+                        <ImageView fx:id="infoAvatar"
+                                   fitWidth="80"
+                                   fitHeight="80"
+                                   preserveRatio="true"/>
+                    </StackPane>
 
-        <Separator/>
+                    <Label fx:id="infoUsername"
+                           styleClass="info-username"/>
 
+                    <Label fx:id="infoStatus"
+                           styleClass="text-muted"/>
+                </VBox>
 
-        <Label text="Chat theme"
-               styleClass="info-section"/>
+                <Separator/>
 
+                <!-- ===== STATISTICS ===== -->
+                <VBox spacing="10"
+                      styleClass="info-section-box">
 
-        <GridPane hgap="8" vgap="8">
+                    <Label text="Chat statistics"
+                           styleClass="section-title"/>
 
+                    <HBox spacing="10">
+                        <Label text="Messages:"
+                               styleClass="text-muted"/>
+                        <Label fx:id="messageCount"/>
+                    </HBox>
 
-            <Button onAction="#selectTheme1" styleClass="theme-btn">
-                <graphic>
-                    <ImageView fitWidth="60" fitHeight="40" preserveRatio="true">
-                        <Image url="@../themes/1.png"/>
-                    </ImageView>
-                </graphic>
-            </Button>
+                    <HBox spacing="10">
+                        <Label text="Files:"
+                               styleClass="text-muted"/>
+                        <Label fx:id="fileCount"/>
+                    </HBox>
 
+                </VBox>
 
-            <Button onAction="#selectTheme2"
-                    styleClass="theme-btn"
-                    GridPane.columnIndex="1">
-                <graphic>
-                    <ImageView fitWidth="60" fitHeight="40" preserveRatio="true">
-                        <Image url="@../themes/2.png"/>
-                    </ImageView>
-                </graphic>
-            </Button>
+                <Separator/>
 
+                <!-- ===== CHAT THEME ===== -->
+                <VBox spacing="8"
+                      alignment="CENTER">
 
-            <Button onAction="#selectTheme3"
-                    styleClass="theme-btn"
-                    GridPane.columnIndex="2">
-                <graphic>
-                    <ImageView fitWidth="60" fitHeight="40" preserveRatio="true">
-                        <Image url="@../themes/3.png"/>
-                    </ImageView>
-                </graphic>
-            </Button>
+                    <Label text="Chat appearance"
+                           styleClass="section-title"/>
 
+                    <Label text="Choose a theme for this conversation"
+                           styleClass="text-muted"/>
 
-            <Button onAction="#selectTheme4"
-                    styleClass="theme-btn"
-                    GridPane.rowIndex="1">
-                <graphic>
-                    <ImageView fitWidth="60" fitHeight="40" preserveRatio="true">
-                        <Image url="@../themes/4.png"/>
-                    </ImageView>
-                </graphic>
-            </Button>
+                    <GridPane hgap="10"
+                              vgap="10"
+                              alignment="CENTER"
+                              styleClass="theme-grid">
 
+                        <!-- ROW 1 -->
+                        <Button onAction="#selectTheme1" styleClass="theme-btn">
+                            <graphic>
+                                <ImageView fitWidth="64" fitHeight="40">
+                                    <Image url="@../themes/1.png"/>
+                                </ImageView>
+                            </graphic>
+                        </Button>
 
-            <Button onAction="#selectTheme5"
-                    styleClass="theme-btn"
-                    GridPane.columnIndex="1"
-                    GridPane.rowIndex="1">
-                <graphic>
-                    <ImageView fitWidth="60" fitHeight="40" preserveRatio="true">
-                        <Image url="@../themes/5.png"/>
-                    </ImageView>
-                </graphic>
-            </Button>
+                        <Button onAction="#selectTheme2"
+                                GridPane.columnIndex="1"
+                                styleClass="theme-btn">
+                            <graphic>
+                                <ImageView fitWidth="64" fitHeight="40">
+                                    <Image url="@../themes/2.png"/>
+                                </ImageView>
+                            </graphic>
+                        </Button>
 
+                        <Button onAction="#selectTheme3"
+                                GridPane.columnIndex="2"
+                                styleClass="theme-btn">
+                            <graphic>
+                                <ImageView fitWidth="64" fitHeight="40">
+                                    <Image url="@../themes/3.png"/>
+                                </ImageView>
+                            </graphic>
+                        </Button>
 
-            <Button onAction="#selectTheme6"
-                    styleClass="theme-btn"
-                    GridPane.columnIndex="2"
-                    GridPane.rowIndex="1">
-                <graphic>
-                    <ImageView fitWidth="60" fitHeight="40" preserveRatio="true">
-                        <Image url="@../themes/6.png"/>
-                    </ImageView>
-                </graphic>
-            </Button>
+                        <!-- ROW 2 -->
+                        <Button onAction="#selectTheme4"
+                                GridPane.rowIndex="1"
+                                styleClass="theme-btn">
+                            <graphic>
+                                <ImageView fitWidth="64" fitHeight="40">
+                                    <Image url="@../themes/4.png"/>
+                                </ImageView>
+                            </graphic>
+                        </Button>
 
+                        <Button onAction="#selectTheme5"
+                                GridPane.columnIndex="1"
+                                GridPane.rowIndex="1"
+                                styleClass="theme-btn">
+                            <graphic>
+                                <ImageView fitWidth="64" fitHeight="40">
+                                    <Image url="@../themes/5.png"/>
+                                </ImageView>
+                            </graphic>
+                        </Button>
 
-            <Button onAction="#selectTheme7"
-                    styleClass="theme-btn"
-                    GridPane.columnSpan="3"
-                    GridPane.rowIndex="2">
-                <graphic>
-                    <ImageView fitWidth="180" fitHeight="40" preserveRatio="true">
-                        <Image url="@../themes/7.png"/>
-                    </ImageView>
-                </graphic>
-            </Button>
+                        <Button onAction="#selectTheme6"
+                                GridPane.columnIndex="2"
+                                GridPane.rowIndex="1"
+                                styleClass="theme-btn">
+                            <graphic>
+                                <ImageView fitWidth="64" fitHeight="40">
+                                    <Image url="@../themes/6.png"/>
+                                </ImageView>
+                            </graphic>
+                        </Button>
 
+                        <!-- ROW 3 -->
+                        <Button onAction="#selectTheme7"
+                                GridPane.rowIndex="2"
+                                GridPane.columnIndex="1"
+                                styleClass="theme-btn">
+                            <graphic>
+                                <ImageView fitWidth="64" fitHeight="40">
+                                    <Image url="@../themes/7.png"/>
+                                </ImageView>
+                            </graphic>
+                        </Button>
 
-        </GridPane>
-    </VBox>
+                    </GridPane>
+                </VBox>
 
+                <Separator/>
+
+                <!-- ===== SHARED FILES ===== -->
+                <VBox spacing="10"
+                      styleClass="info-section-box">
+
+                    <Label text="Shared files"
+                           styleClass="section-title"/>
+
+                    <VBox fx:id="recentFileBox"
+                          spacing="6"/>
+
+                    <Button text="View all files"
+                            styleClass="secondary-btn"
+                            onAction="#openSearchPane"/>
+                </VBox>
+
+            </VBox>
+        </content>
+    </ScrollPane>
 
 </SplitPane>
 

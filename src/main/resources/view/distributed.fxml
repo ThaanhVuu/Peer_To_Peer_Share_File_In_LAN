@@ -6,26 +6,30 @@
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="ltm.controller.DistributedController"
-      spacing="12"
+      spacing="16"
       styleClass="distributed-root"
-      stylesheets="@../css/distributed.css">
+      stylesheets="@../css/base.css, @../css/distributed.css">
 
-    <!-- SEARCH + FILTER -->
-    <HBox spacing="12" alignment="CENTER_LEFT">
+    <!-- ================= SEARCH + FILTER ================= -->
+    <HBox spacing="12"
+          alignment="CENTER_LEFT"
+          styleClass="distributed-search card">
+
         <TextField fx:id="searchField"
                    promptText="Search distributed file..."
-                   HBox.hgrow="ALWAYS"/>
+                   HBox.hgrow="ALWAYS"
+                   styleClass="text-field"/>
 
         <ComboBox fx:id="filterCombo"
                   prefWidth="160"/>
     </HBox>
 
-    <!-- FILE LIST -->
+    <!-- ================= FILE LIST ================= -->
     <ListView fx:id="fileListView"
               VBox.vgrow="ALWAYS"
               styleClass="distributed-file-list"/>
 
-    <!-- ACTIONS -->
+    <!-- ================= ACTIONS ================= -->
     <HBox spacing="12"
           alignment="CENTER_RIGHT"
           styleClass="distributed-action-bar">

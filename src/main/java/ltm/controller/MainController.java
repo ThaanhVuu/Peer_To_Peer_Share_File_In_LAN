@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import ltm.controller.logic.DistributedFileController;
 import ltm.controller.logic.PeerController;
 
+import java.util.Objects;
 import java.util.function.Consumer;
 
 
@@ -96,8 +97,15 @@ public class MainController {
     }
 
     public void showProfilePane() {
-        this.loadCenter("/view/profile-pane.fxml");
+        try {
+            this.loadCenter("/view/profile-pane.fxml", (ProfilePaneController p) -> {
+                p.setController(Objects.requireNonNull(this.controller));
+            });
+        } catch (Exception e) {
+            this.printErrorLog("ProfilePaneController", e);
+        }
     }
+
 
     /* ================= HELPER ================= */
     private void loadCenter(String fxml) {

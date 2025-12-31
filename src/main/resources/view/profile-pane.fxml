@@ -3,55 +3,101 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="ltm.controller.ProfilePaneController"
-            stylesheets="@../css/profile.css"
-            styleClass="profile-root">
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ltm.controller.ProfilePaneController"
+           stylesheets="@../css/profile.css"
+           styleClass="profile-root">
 
-    <!-- HEADER -->
-    <top>
-        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="profile-header">
-            <Label text="Edit Profile" styleClass="profile-title"/>
-        </HBox>
-    </top>
+    <!-- KHUNG BAO NGOÀI -->
+    <BorderPane fx:id="root"
+                styleClass="profile-container">
 
-    <!-- CONTENT -->
-    <center>
-        <VBox spacing="20" alignment="TOP_CENTER" styleClass="profile-content">
+        <!-- ========== HEADER ========== -->
+        <top>
+            <HBox alignment="CENTER_LEFT"
+                  styleClass="profile-header">
+                <Label text="Profile Settings"
+                       styleClass="profile-title"/>
+            </HBox>
+        </top>
 
-            <!-- CURRENT AVATAR -->
-            <StackPane styleClass="profile-avatar-wrapper">
-                <ImageView fx:id="currentAvatar"
-                           fitWidth="96"
-                           fitHeight="96"
-                           preserveRatio="true"/>
-            </StackPane>
+        <!-- ========== MAIN ========== -->
+        <center>
+            <HBox alignment="TOP_CENTER"
+                  spacing="32"
+                  styleClass="profile-main">
 
-            <!-- AVATAR SELECTION -->
-            <GridPane fx:id="avatarGrid"
-                      hgap="12"
-                      vgap="12"
-                      alignment="CENTER"/>
+                <!-- ===== AVATAR CARD ===== -->
+                <VBox alignment="TOP_CENTER"
+                      spacing="16"
+                      styleClass="profile-card">
 
-            <!-- NOTE -->
-            <Label text="Select an avatar from the list above"
-                   styleClass="profile-note"/>
+                    <Label text="Your Avatar"
+                           styleClass="card-title"/>
 
-        </VBox>
-    </center>
+                    <StackPane styleClass="avatar-preview-wrapper">
+                        <ImageView fx:id="currentAvatar"
+                                   fitWidth="96"
+                                   fitHeight="96"
+                                   styleClass="avatar-preview"/>
+                    </StackPane>
 
-    <!-- FOOTER -->
-    <bottom>
-        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="profile-footer">
-            <Button text="Log Out"
-                    onAction="#onLogoutClicked"
-                    styleClass="logout-button"/>
+                    <Label text="Choose your avatar"
+                           styleClass="card-hint"/>
 
-            <Button text="Close"
-                    onAction="#onCloseClicked"/>
-        </HBox>
-    </bottom>
+                    <GridPane fx:id="avatarGrid"
+                              alignment="CENTER"
+                              hgap="12"
+                              vgap="12"/>
+                </VBox>
 
-</BorderPane>
+                <!-- ===== PASSWORD CARD ===== -->
+                <VBox alignment="TOP_CENTER"
+                      spacing="14"
+                      styleClass="profile-card">
+
+                    <Label text="Change Password"
+                           styleClass="card-title"/>
+
+                    <PasswordField fx:id="oldPasswordField"
+                                   promptText="Current Password"/>
+
+                    <PasswordField fx:id="newPasswordField"
+                                   promptText="New Password"/>
+
+                    <PasswordField fx:id="confirmPasswordField"
+                                   promptText="Confirm New Password"/>
+
+                    <Button text="Save Password"
+                            styleClass="save-password-btn"
+                            onAction="#onChangePasswordClicked"/>
+
+                    <Label fx:id="passwordMessage"
+                           minHeight="18"
+                           styleClass="password-hint"/>
+                </VBox>
+
+            </HBox>
+        </center>
+
+        <!-- ========== FOOTER ========== -->
+        <bottom>
+            <HBox alignment="CENTER_RIGHT"
+                  spacing="16"
+                  styleClass="profile-actions">
+
+                <Button text="Log Out"
+                        styleClass="logout-btn"
+                        onAction="#onLogoutClicked"/>
+
+                <Button text="Close"
+                        styleClass="close-btn"
+                        onAction="#onCloseClicked"/>
+            </HBox>
+        </bottom>
+
+    </BorderPane>
+</StackPane>

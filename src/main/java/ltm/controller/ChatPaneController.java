@@ -60,6 +60,19 @@ public class ChatPaneController {
     private Button chooseFileBtn;
     @FXML
     private Button sendBtn;
+    @FXML private ImageView infoAvatar;
+    @FXML private Label infoUsername;
+    @FXML private Label infoStatus;
+
+    @FXML private Label messageCount;
+    @FXML private Label fileCount;
+    @FXML
+    private VBox recentFileBox;
+    @FXML
+    private ScrollPane infoScroll;
+
+
+
     /* ================= STATE ================= */
     private boolean infoVisible = false;
     private final List<File> selectedFiles = new ArrayList<>();
@@ -68,13 +81,14 @@ public class ChatPaneController {
     private final List<Peer> peerOnlines = new ArrayList<>();
 
 
+
     /* ================= INIT ================= */
     @FXML
     private void initialize() {
         // Theme mặc định
         ChatThemeManager.applyTheme(6, this.chatScroll);
         // Ẩn info pane lúc đầu
-        this.mainSplit.getItems().remove(this.infoPane);
+        this.mainSplit.getItems().remove(this.infoScroll);
         // Bo tròn avatar bằng clip
         this.setupAvatarClip();
     }
@@ -120,6 +134,8 @@ public class ChatPaneController {
     public void setPeer(String peerName) {
 
         this.chatName.setText(peerName);
+        int themeId = this.controller.getChatTheme(peerName);
+        ChatThemeManager.applyTheme(themeId, this.chatScroll);
         Set<Peer> instantList = this.controller.getCurrentOnlinePeers();
         this.checkAndUpdateStatus(instantList);
 
@@ -210,6 +226,27 @@ public class ChatPaneController {
 
         // Setup tên và trạng thái ban đầu //ten tren header messagepane
         this.chatName.setText(peerName);
+        // ===== USER INFO =====
+        this.infoUsername.setText(peerName);
+        this.infoStatus.setText(
+                this.currentPeer != null ? "Online" : "Offline"
+        );
+
+// Avatar to
+        this.infoAvatar.setImage(this.chatAvatar.getImage());
+
+// ===== CHAT STATISTICS =====
+        long msgCount = messages.size();
+        long files = messages.stream()
+                .filter(m -> m.getType() == Type.FILE)
+                .count();
+
+        this.messageCount.setText(String.valueOf(msgCount));
+        this.fileCount.setText(String.valueOf(files));
+
+// ===== SHARED FILES =====
+        this.loadRecentFiles(peerName);
+
     }
 
     private void loadAvatar(int avaId) {
@@ -396,9 +433,9 @@ public class ChatPaneController {
     @FXML
     private void toggleInfoPane() {
         if (this.infoVisible) {
-            this.mainSplit.getItems().remove(this.infoPane);
+            this.mainSplit.getItems().remove(this.infoScroll);
         } else {
-            this.mainSplit.getItems().add(this.infoPane);
+            this.mainSplit.getItems().add(this.infoScroll);
             this.mainSplit.setDividerPositions(0.75);
         }
         this.infoVisible = !this.infoVisible;
@@ -443,6 +480,9 @@ public class ChatPaneController {
 
 
     private void applyTheme(int id) {
+        if (this.controller != null && this.chatName.getText() != null) {
+            this.controller.updateChatTheme(this.chatName.getText(), id);
+        }
         ChatThemeManager.applyTheme(id, this.chatScroll);
 
 
@@ -510,5 +550,78 @@ public class ChatPaneController {
                 this.sendBtn.setDisable(false);
             }
     }
+    private void loadRecentFiles(String peerName) {
+
+        if (this.recentFileBox == null) return;
+
+        this.recentFileBox.getChildren().clear();
+
+        List<Message> recentFiles = this.controller.getFileHistory().stream()
+                .filter(m ->
+                        m.getType() == Type.FILE &&
+                                (m.getSender().equals(peerName)
+                                        || m.getReceiver().equals(peerName))
+                )
+                .sorted(Comparator.comparing(Message::getTimestamp).reversed())
+                .limit(5)
+                .toList();
+
+        if (recentFiles.isEmpty()) {
+            Label empty = new Label("No shared files");
+            empty.setStyle("-fx-text-fill: #999;");
+            this.recentFileBox.getChildren().add(empty);
+            return;
+        }
+
+        for (Message m : recentFiles) {
+            this.recentFileBox.getChildren().add(
+                    this.createMiniFileRow(m)
+            );
+        }
+    }
+    private HBox createMiniFileRow(Message m) {
+
+        int lastColon = m.getContent().lastIndexOf(":");
+        String path = lastColon != -1
+                ? m.getContent().substring(0, lastColon)
+                : m.getContent();
+
+        File file = new File(path);
+
+        Label icon = new Label("📄");
+
+        Label name = new Label(file.getName());
+        name.setMaxWidth(180);
+        name.setStyle("-fx-text-fill: #1976d2;");
+
+        HBox row = new HBox(8, icon, name);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.setStyle("""
+        -fx-padding: 6;
+        -fx-background-radius: 6;
+        -fx-cursor: hand;
+    """);
+
+        if (!file.exists()) {
+            name.setStyle("-fx-text-fill: #999; -fx-strikethrough: true;");
+        }
+
+        row.setOnMouseClicked(e -> {
+            if (file.exists()) {
+                try {
+                    Desktop.getDesktop().open(file);
+                } catch (Exception ignored) {}
+            }
+        });
+
+        return row;
+    }
+
+    @FXML
+    private void openSearchPane() {
+        MainController.getInstance().showSearchPane();
+    }
+
+
 }
 

@@ -4,6 +4,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -75,6 +76,7 @@ public class LeftController {
 
     /* ================= PEER LIST ================= */
     private void reloadPeerList() {
+        this.updateCurrentUserAvatar();
         this.allPeers.setAll(this.controller.getRecentContacts());
         this.applySearchFilter();
         this.peerList.refresh();
@@ -82,7 +84,10 @@ public class LeftController {
 
     private void registerPeerListCallback() {
         this.controller.setPeerListCallback(() ->
-                Platform.runLater(this::reloadPeerList)
+                Platform.runLater(() -> {
+                    this.updateCurrentUserAvatar(); // ⭐ QUAN TRỌNG
+                    this.reloadPeerList();
+                })
         );
     }
 
@@ -155,30 +160,44 @@ public class LeftController {
     /* ================= UI BUILD ================= */
     private HBox createPeerCell(String username, int avatarId, boolean isOnline) {
 
+        // ===== AVATAR IMAGE =====
         ImageView avatar = new ImageView(this.loadAvatar(avatarId));
         avatar.setFitWidth(44);
         avatar.setFitHeight(44);
+        avatar.setPreserveRatio(false);
+
+        // CLIP TRÒN (BẮT BUỘC)
         avatar.setClip(new Circle(22, 22, 22));
 
+        // ===== AVATAR WRAPPER (VIỀN) =====
+        StackPane avatarWrapper = new StackPane(avatar);
+        avatarWrapper.setPadding(new Insets(2));
+        avatarWrapper.getStyleClass().add("peer-avatar-wrapper");
+
+        // ===== ONLINE STATUS DOT =====
         Circle statusDot = new Circle(6);
         statusDot.setStroke(Color.WHITE);
         statusDot.setStrokeWidth(2);
         statusDot.setFill(
-                isOnline ? Color.web("#4CAF50") : Color.web("#B0BEC5")
+                isOnline ? Color.web("#39D24A") : Color.web("#9F9F9F")
         );
 
-        StackPane avatarPane = new StackPane(avatar, statusDot);
+        // ===== COMBINE AVATAR + STATUS =====
+        StackPane avatarPane = new StackPane(avatarWrapper, statusDot);
         StackPane.setAlignment(statusDot, Pos.BOTTOM_RIGHT);
 
+        // ===== USERNAME =====
         Label nameLabel = new Label(username);
         nameLabel.getStyleClass().add("peer-name");
 
+        // ===== ROOT CELL =====
         HBox box = new HBox(12, avatarPane, nameLabel);
         box.setAlignment(Pos.CENTER_LEFT);
         box.getStyleClass().add("peer-cell");
 
         return box;
     }
+
 
     /* ================= UTILS ================= */
     private Image loadAvatar(int avatarId) {
@@ -225,4 +244,14 @@ public class LeftController {
     private void onFileManagementClicked() {
         MainController.getInstance().showSearchPane();
     }
+
+    private void updateCurrentUserAvatar() {
+        if (this.controller == null) return;
+
+        User user = this.controller.getCurrentPeer().getUser();
+        if (user == null) return;
+
+        this.avatarView.setImage(this.loadAvatar(user.getAvatarId()));
+    }
+
 }

@@ -1,64 +1,139 @@
 /* ================= ROOT ================= */
+
 .profile-root {
+    -fx-background-color: #f3f6fb;
+    -fx-alignment: center;
+}
+
+.profile-container {
     -fx-background-color: #ffffff;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+
+    -fx-pref-width: 820;
+    -fx-pref-height: 520;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0,0,0,0.15),
+        24,
+        0,
+        0,
+        8
+    );
 }
 
 /* ================= HEADER ================= */
+
 .profile-header {
-    -fx-padding: 14;
-    -fx-border-color: #e0e0e0;
+    -fx-padding: 20 28;
+    -fx-border-color: #e5e7eb;
     -fx-border-width: 0 0 1 0;
 }
 
 .profile-title {
-    -fx-font-size: 18;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1976d2;
+    -fx-font-size: 20;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2563eb;
 }
 
-/* ================= CONTENT ================= */
-.profile-content {
-    -fx-padding: 24;
+/* ================= MAIN ================= */
+
+.profile-main {
+    -fx-padding: 28;
+}
+
+/* ================= CARD ================= */
+
+.profile-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-border-width: 1;
+
+    -fx-padding: 22;
+    -fx-pref-width: 320;
+}
+
+.card-title {
+    -fx-font-size: 16;
+    -fx-font-weight: 700;
+}
+
+.card-hint {
+    -fx-font-size: 13;
+    -fx-text-fill: #6b7280;
 }
 
 /* ================= AVATAR ================= */
-.profile-avatar-wrapper {
-    -fx-background-radius: 50;
-    -fx-padding: 6;
-}
 
-/* ================= NOTE ================= */
-.profile-note {
-    -fx-text-fill: #90a4ae;
-    -fx-font-size: 12;
+.avatar-preview-wrapper {
+    -fx-pref-width: 112;
+    -fx-pref-height: 112;
+    -fx-background-color: white;
+    -fx-border-color: #111827;
+    -fx-border-width: 1.2;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-alignment: center;
 }
 
 .avatar-item {
+    -fx-pref-width: 56;
+    -fx-pref-height: 56;
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
     -fx-cursor: hand;
-    -fx-background-radius: 50;
 }
 
 .avatar-item:hover {
-    -fx-opacity: 0.8;
+    -fx-border-color: #93c5fd;
+    -fx-background-color: #eff6ff;
 }
 
-.avatar-selected {
-    -fx-border-color: #1976d2;
-    -fx-border-width: 3;
-    -fx-border-radius: 50;
+.avatar-item.selected {
+    -fx-border-color: #22c55e;
+    -fx-border-width: 2;
 }
 
-.primary-button {
-    -fx-background-color: #1976d2;
-    -fx-text-fill: white;
-    -fx-padding: 8 20;
-    -fx-background-radius: 8;
+/* ================= PASSWORD ================= */
+
+.password-field {
+    -fx-pref-width: 100%;
 }
 
-.danger-button {
-    -fx-background-color: #d32f2f;
-    -fx-text-fill: white;
-    -fx-padding: 8 20;
-    -fx-background-radius: 8;
+.save-password-btn {
+    -fx-pref-width: 100%;
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #15803d;
+    -fx-background-radius: 12;
+    -fx-font-weight: 600;
 }
 
+/* ================= FOOTER ================= */
+
+.profile-actions {
+    -fx-padding: 16 28;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1 0 0 0;
+}
+
+.logout-btn {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+    -fx-background-radius: 12;
+    -fx-padding: 8 18;
+}
+
+.close-btn {
+    -fx-background-color: #e0e7ff;
+    -fx-text-fill: #2563eb;
+    -fx-background-radius: 12;
+    -fx-padding: 8 18;
+}

@@ -1,195 +1,231 @@
 /* ==================================================
-  CHAT PANE – CLEAN & SAFE VERSION
-  ================================================== */
-
+   CHAT PANE – CLEAN & MODERN
+   ================================================== */
 
 /* ================= ROOT ================= */
+
+.chat-root {
+    -fx-background-color: #f5f7fb;
+}
+
+/* ================= HEADER ================= */
+
+.chat-header {
+    -fx-padding: 16 20;        /* tăng padding */
+    -fx-min-height: 72;        /* chiều cao chuẩn */
+    -fx-alignment: CENTER_LEFT;
+
+    /* làm header nổi */
+    -fx-background-color: white;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0,0,0,0.06),
+        12,
+        0,
+        0,
+        2
+    );
+}
+
+.chat-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: 700;
+}
+
+
+/* ================= MESSAGE ================= */
+
 .chat-scroll,
 .chat-scroll > .viewport {
     -fx-background-color: transparent;
 }
 
-
 .message-container {
     -fx-spacing: 10;
 }
 
+/* ================= INPUT ================= */
 
-/* ================= HEADER ================= */
-.chat-header {
-    -fx-padding: 12 16;
-    -fx-spacing: 12;
+.chat-input-wrapper {
+    -fx-padding: 0 10 10 10;
+}
+
+.chat-input {
+    -fx-padding: 10;
+}
+
+.media-preview {
+    -fx-padding: 0 10;
+}
+
+/* ================= ICON BUTTON ================= */
+
+.icon-btn {
+    -fx-background-color: #eef2ff;
+    -fx-text-fill: #2563eb;
+    -fx-background-radius: 12;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+}
+
+.icon-btn:hover {
+    -fx-background-color: #e0e7ff;
+}
+
+/* ==================================================
+   INFO PANE – CLEAN & MODERN
+   ================================================== */
+
+/* ================= SCROLL ================= */
+
+.info-scroll,
+.info-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Ẩn scrollbar xấu */
+.info-scroll .scroll-bar {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+}
+
+/* ================= ROOT ================= */
+
+.info-root {
+    -fx-padding: 22;
+    -fx-background-color: linear-gradient(
+        to bottom,
+        #ffffff,
+        #f8fafc
+    );
+}
+
+/* ================= INFO AVATAR ================= */
+
+.info-avatar-frame {
     -fx-background-color: white;
-    -fx-border-color: #e5e5e5;
-    -fx-border-width: 0 0 1 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+
+    -fx-border-color: #2563eb;
+    -fx-border-width: 2;
+
+    -fx-padding: 4;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(37,99,235,0.25),
+        14,
+        0.3,
+        0,
+        4
+    );
 }
 
+/* ================= USER ================= */
+.info-user {
+    -fx-padding: 12 0 4 0;
+}
 
-.chat-name {
+.info-user .avatar {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-padding: 3;
+}
+
+.info-username {
     -fx-font-size: 16px;
-    -fx-font-weight: bold;
+    -fx-font-weight: 700;
 }
 
+/* ================= SECTION ================= */
 
-.chat-status {
-    -fx-font-size: 12px;
-    -fx-text-fill: #4caf50;
+.info-section-box {
+    -fx-padding: 6 8;
+    -fx-background-color: rgba(37,99,235,0.04);
+    -fx-background-radius: 14;
 }
 
+/* ================= THEME ================= */
 
-/* ================= AVATAR ================= */
-.chat-avatar-wrapper {
-    -fx-background-radius: 50%;
+.theme-grid {
+    -fx-padding: 8 0;
 }
 
+.theme-btn {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 4;
 
-.chat-avatar {
-    -fx-background-radius: 50%;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0,0,0,0.06),
+        8,
+        0,
+        0,
+        2
+    );
 }
 
-
-/* ================= MESSAGE ROW ================= */
-.message-row {
-    -fx-padding: 4 8;
+.theme-btn:hover {
+    -fx-border-color: #2563eb;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
 }
 
-
-.message-row.self {
-    -fx-alignment: CENTER_RIGHT;
+.theme-btn:selected,
+.theme-selected {
+    -fx-border-color: #2563eb;
+    -fx-border-width: 2;
 }
 
+/* ==================================================
+   SHARED FILES – CARD WRAPPER (CSS ONLY)
+   ================================================== */
 
-.message-row.other {
+/* container */
+#recentFileBox {
+    -fx-spacing: 8;
+    -fx-padding: 2 0;
+}
+
+/* mỗi item = 1 card */
+#recentFileBox > * {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 10 12;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0,0,0,0.06),
+        10,
+        0,
+        0,
+        3
+    );
+}
+
+/* hover cho cảm giác tương tác */
+#recentFileBox > *:hover {
+    -fx-background-color: #f1f5ff;
+}
+
+/* nếu bên trong là HBox / VBox thì căn giữa cho đẹp */
+#recentFileBox > * {
     -fx-alignment: CENTER_LEFT;
 }
 
-
-/* ================= TEXT BUBBLE ================= */
-/* ⚠️ Text bubble dùng inline-style trong Controller
-  => KHÔNG style background ở đây để tránh xung đột */
-.message-bubble {
-    -fx-font-size: 14px;
-    -fx-max-width: 380;
+/* text bên trong gọn hơn */
+#recentFileBox Label {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #1f2937;
 }
 
-
-/* ================= MEDIA BUBBLE (IMAGE / VIDEO) ================= */
-/* 👉 LUÔN có nền – không dùng transparent */
-
-
-.image-bubble,
-.video-bubble {
-    -fx-padding: 6;
-    -fx-background-radius: 16;
+/* label phụ (dòng dưới nếu có) */
+#recentFileBox Label + Label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 11.5px;
 }
-
-
-.image-self,
-.video-self {
-    -fx-background-color: rgba(100, 150, 255, 0.15);
-}
-
-
-.image-other,
-.video-other {
-    -fx-background-color: rgba(0, 0, 0, 0.06);
-}
-
-
-/* ================= FILE BUBBLE ================= */
-.file-bubble-box {
-    -fx-padding: 10;
-    -fx-background-radius: 16;
-}
-
-
-.file-self {
-    -fx-background-color: rgba(100, 150, 255, 0.15);
-}
-
-
-.file-other {
-    -fx-background-color: rgba(0, 0, 0, 0.06);
-}
-
-
-.file-name {
-    -fx-font-size: 13px;
-    -fx-wrap-text: true;
-}
-
-
-.file-open {
-    -fx-text-fill: #1877f2;
-    -fx-cursor: hand;
-}
-
-
-/* ================= INPUT BAR ================= */
-.input-bar {
-    -fx-padding: 10 12;
-    -fx-spacing: 8;
-    -fx-background-color: white;
-    -fx-border-color: #e5e5e5;
-    -fx-border-width: 1 0 0 0;
-}
-
-
-.text-field {
-    -fx-background-color: #f0f2f5;
-    -fx-background-radius: 20;
-    -fx-padding: 8 14;
-}
-
-
-/* ================= BUTTONS ================= */
-.icon-btn {
-    -fx-background-color: transparent;
-    -fx-cursor: hand;
-    -fx-background-radius: 50%;
-}
-
-
-.icon-btn:hover {
-    -fx-background-color: #f0f2f5;
-}
-
-
-.send-btn {
-    -fx-background-color: #1877f2;
-    -fx-text-fill: white;
-    -fx-background-radius: 20;
-    -fx-padding: 8 18;
-}
-
-
-.send-btn:hover {
-    -fx-background-color: #166fe5;
-}
-
-
-/* ================= MEDIA PREVIEW (BEFORE SEND) ================= */
-.media-preview-box {
-    -fx-spacing: 6;
-}
-
-
-/* ================= INFO PANE ================= */
-.info-pane {
-    -fx-background-color: white;
-    -fx-padding: 16;
-    -fx-border-color: #e5e5e5;
-    -fx-border-width: 0 0 0 1;
-}
-
-
-/* ================= SCROLL BAR ================= */
-.scroll-bar {
-    -fx-opacity: 0;
-}
-
-
-.scroll-pane:hover .scroll-bar {
-    -fx-opacity: 1;
-}
-
